@@ -1915,6 +1915,57 @@ button.fm-row:active{background:#FAFBFD}
 .hm2-tic.zxb{background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .hm2-zxb-t{font-size:15px;font-weight:900;color:#18181B;line-height:1.05;letter-spacing:1px}
 .hm2-zxb-b{font-size:12px;font-weight:800;color:#D82A29;line-height:1.05;letter-spacing:.5px}
+/* 企业微信工作台入口与跳转鹏霄 APP 弹窗 (#p-wecom) */
+.sb-back-wc{display:none;align-items:center;gap:2px;font-size:12px;font-weight:600;color:inherit;padding:2px 6px 2px 0;white-space:nowrap}
+.screen.from-wecom:not(.wecom-open) .sb-time{display:none}
+.screen.from-wecom:not(.wecom-open) .sb-back-wc{display:inline-flex}
+#p-wecom{position:absolute;inset:54px 0 0;z-index:45;background:#0B0B0C;color:#F3F4F6;display:none;flex-direction:column}
+.screen.wecom-open #p-wecom{display:flex}
+.wc-hd{flex:none;height:44px;padding:0 16px;display:flex;align-items:center;justify-content:center;position:relative}
+.wc-hd b{font-size:16px;font-weight:600;color:#fff;letter-spacing:.2px}
+.wc-hd-act{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;display:grid;place-items:center;color:#E4E4E7}
+.wc-body{flex:1;overflow-y:auto;padding:4px 12px 18px}
+.wc-search{height:34px;border-radius:8px;background:#18181B;color:#71717A;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px}
+.wc-banner{border-radius:12px;padding:14px 14px 13px;margin-bottom:10px;background:linear-gradient(135deg,#C8D5E0 0%,#A8BACB 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#1F3A5F}
+.wc-ban-l{position:relative;z-index:2;flex:1;min-width:0}
+.wc-ban-t{font-size:17px;font-weight:800;letter-spacing:.2px;line-height:1.25;color:#2E5BA7}
+.wc-ban-t em{font-style:normal;color:#6E67B8}
+.wc-ban-s{margin-top:6px;font-size:10.5px;line-height:1.45;color:#2A4B7C}
+.wc-ban-v{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.45);font-size:9.5px;font-weight:600;color:#3E587D}
+.wc-ban-r{position:relative;width:102px;height:84px;flex:none}
+.wc-agent-ring{position:absolute;right:6px;top:6px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 38% 35%,rgba(255,255,255,.85),rgba(176,204,228,.45));border:1px solid rgba(255,255,255,.55);display:grid;place-items:center;font-size:14px;font-weight:700;color:#2E6EA6;box-shadow:0 6px 18px rgba(46,91,167,.12)}
+.wc-orb{position:absolute;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.65);font-size:8.5px;color:#366494;font-weight:600;white-space:nowrap}
+.wc-card{background:#18181A;border-radius:12px;padding:11px 8px 16px;margin-bottom:10px}
+.wc-card-t{font-size:12px;color:#71717A;margin:0 0 13px 8px}
+.wc-grid{display:grid;grid-template-columns:repeat(4,1fr);row-gap:16px;column-gap:4px}
+.wc-app{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;transition:transform .12s,opacity .12s}
+.wc-app:active{transform:scale(.95);opacity:.85}
+.wc-ico{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;flex:none;color:#fff}
+.wc-ico.yel{background:linear-gradient(180deg,#F9C524 0%,#EAA70B 100%)}
+.wc-ico.blu{background:linear-gradient(180deg,#4D8EFF 0%,#2E6AE8 100%)}
+.wc-ico.sky{background:linear-gradient(180deg,#68A6FF 0%,#3A7EF5 100%)}
+.wc-ico.red{background:linear-gradient(180deg,#F54B4A 0%,#D81918 100%);box-shadow:0 4px 12px -4px rgba(226,20,19,.5)}
+.wc-app b{font-size:11px;font-weight:400;color:#D4D4D8;line-height:1.25;white-space:nowrap}
+.wc-tabbar{flex:none;height:60px;padding:6px 4px 10px;background:#121214;border-top:1px solid rgba(255,255,255,.07);display:grid;grid-template-columns:repeat(5,1fr)}
+.wc-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#8E8E93}
+.wc-tab svg{width:20px;height:20px}
+.wc-tab b{font-size:10px;font-weight:500}
+.wc-tab.on{color:#3B82F6}
+.wc-modal{position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.64);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:24px}
+.wc-modal.on{display:flex}
+.wc-dialog{width:280px;background:#232326;border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;text-align:center;box-shadow:0 20px 44px rgba(0,0,0,.55)}
+.wc-dlg-bd{padding:22px 20px 18px}
+.wc-dlg-apps{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-bottom:13px}
+.wc-dlg-ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.wc-dlg-ic.wc{background:linear-gradient(180deg,#4D8EFF 0%,#2E6AE8 100%)}
+.wc-dlg-ic.px{background:linear-gradient(180deg,#F54B4A 0%,#D81918 100%)}
+.wc-dlg-arr{color:#71717A;font-size:14px}
+.wc-dlg-bd h4{margin:0;font-size:15.5px;font-weight:600;color:#fff}
+.wc-dlg-bd p{margin:7px 0 0;font-size:12.5px;line-height:1.5;color:#A1A1AA}
+.wc-dlg-ft{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.09)}
+.wc-dlg-ft button{height:44px;font-size:14px;font-weight:500;color:#A1A1AA}
+.wc-dlg-ft button:active{background:rgba(255,255,255,.06)}
+.wc-dlg-ft button+button{border-left:1px solid rgba(255,255,255,.09);color:#5B9BFF;font-weight:600}
 /* 消息提醒入口条 & 二级页 (#p-msgcenter) */
 .hm2-bell .dot.off,.sfa-hero-bell .dot.off,.ibtn .dot.off{display:none}
 .mc-readall{position:absolute;right:12px;top:50%;transform:translateY(-50%);height:28px;padding:0 10px;border-radius:999px;background:#F4F5F7;color:var(--tx2);font-size:11.5px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;line-height:1}
@@ -2083,6 +2134,10 @@ button.fm-row:active{background:#FAFBFD}
         <button class="on" data-att="in" onclick="setAttDemo('in')">已上班</button>
         <button data-att="done" onclick="setAttDemo('done')">已下班</button>
       </div>
+      <div class="bu-sw" id="entrySw">
+        <button class="on" data-entry="wecom" onclick="wcOpen()">入口：企微工作台</button>
+        <button data-entry="app" onclick="wcEnterPengxiao(true)">直达鹏霄 APP</button>
+      </div>
     </div>
     <h1>鹏霄 · 业务员工作台 V1</h1>
     <p>沿用五 Tab 门户这套体系继续深化：首页删掉「任务执行」（与任务页重复且类型入口是动态的），工具保持两行、超过 8 个左滑；待处理并入消息卡片滚动展示；任务页看板与类型入口对齐正式版；任务列表页迁入并做入口直连；外壳改原生 App。</p>
@@ -2093,6 +2148,7 @@ button.fm-row:active{background:#FAFBFD}
       <div class="screen">
         <div class="sysbar sfa-red" id="sys">
           <span class="sb-time">9:41</span>
+          <button class="sb-back-wc" id="sbBackWecom" onclick="wcOpen()" title="返回企业微信工作台">◀ 企微</button>
           <span class="sb-island"></span>
           <span class="sb-right">
             <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8.2" width="3" height="3.8" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3.4" width="3" height="8.6" rx="1"/><rect x="15" y="0.8" width="3" height="11.2" rx="1"/></svg>
@@ -3853,6 +3909,137 @@ button.fm-row:active{background:#FAFBFD}
           <button class="tab on" onclick="aGo(0)"><svg class="ic"><use href="#i-task"/></svg><b>SFA</b><em class="cnt" id="aTabCnt">2</em></button>
           <button class="tab" onclick="aGo(1)"><svg class="ic"><use href="#i-user"/></svg><b>我的</b></button>
         </nav>
+
+        <!-- ==================== 企业微信工作台入口（点击「运中工作台」弹窗确认跳转鹏霄 APP） ==================== -->
+        <section id="p-wecom" aria-label="企业微信工作台">
+          <header class="wc-hd">
+            <b>工作台</b>
+            <button class="wc-hd-act" onclick="toast('工作台应用排序设置')" aria-label="设置">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h11M18 8h2M4 16h5M13 16h7"/><circle cx="16.5" cy="8" r="2"/><circle cx="11" cy="16" r="2"/></svg>
+            </button>
+          </header>
+          <div class="wc-body">
+            <button class="wc-search" style="width:100%" onclick="toast('搜索企微工作台应用')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+              <span>搜索</span>
+            </button>
+
+            <div class="wc-banner" onclick="toast('查看 AI 开放能力升级详情')">
+              <div class="wc-ban-l">
+                <div class="wc-ban-t">AI 开放能力<em>升级</em></div>
+                <div class="wc-ban-s">新增更丰富接口，助力自动化办公<br>支持企业自有 / 主流 Agent 接入使用</div>
+                <span class="wc-ban-v">V 5.0.10 &nbsp;|&nbsp; 8月17日发布</span>
+              </div>
+              <div class="wc-ban-r" aria-hidden="true">
+                <span class="wc-orb" style="left:6px;top:4px">消息</span>
+                <span class="wc-orb" style="right:4px;top:0">邮件</span>
+                <span class="wc-orb" style="right:0;bottom:14px">文档</span>
+                <span class="wc-orb" style="left:16px;bottom:0">会议</span>
+                <div class="wc-agent-ring">Agent</div>
+              </div>
+            </div>
+
+            <div class="wc-card">
+              <div class="wc-card-t">常用</div>
+              <div class="wc-grid">
+                <button class="wc-app" onclick="toast('打开企微打卡')">
+                  <span class="wc-ico yel"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12 3.2c-3.8 0-6.8 2.9-6.8 6.6 0 4.6 5.6 9.9 6.3 10.6.3.3.7.3 1 0 .7-.7 6.3-6 6.3-10.6 0-3.7-3-6.6-6.8-6.6Zm0 9.1a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"/></svg></span>
+                  <b>打卡</b>
+                </button>
+                <button class="wc-app" onclick="toast('打开 AI 出图 · 手机端')">
+                  <span class="wc-ico blu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3.6 19.2 7.7v8.6L12 20.4l-7.2-4.1V7.7L12 3.6Z" fill="#fff"/><path d="M12 12v8.4M12 12l7.2-4.3M12 12 4.8 7.7" stroke="#2E6AE8" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                  <b>AI出图·手机端</b>
+                </button>
+                <button class="wc-app" id="wcEntryAppBtn" onclick="wcOpenJumpModal()">
+                  <span class="wc-ico red"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.8" height="6.8" rx="1.6" fill="#fff" stroke="none"/><rect x="13.2" y="4" width="6.8" height="6.8" rx="1.6"/><rect x="4" y="13.2" width="6.8" height="6.8" rx="1.6"/><path d="M13.5 16.6h6.2M16.6 13.5v6.2"/></svg></span>
+                  <b>运中工作台</b>
+                </button>
+              </div>
+            </div>
+
+            <div class="wc-card">
+              <div class="wc-card-t">通用</div>
+              <div class="wc-grid">
+                <button class="wc-app" onclick="toast('打开企微打卡')">
+                  <span class="wc-ico yel"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12 3.2c-3.8 0-6.8 2.9-6.8 6.6 0 4.6 5.6 9.9 6.3 10.6.3.3.7.3 1 0 .7-.7 6.3-6 6.3-10.6 0-3.7-3-6.6-6.8-6.6Zm0 9.1a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"/></svg></span>
+                  <b>打卡</b>
+                </button>
+                <button class="wc-app" onclick="toast('打开工作汇报')">
+                  <span class="wc-ico yel"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="16" rx="2.4" fill="#fff"/><path d="M8.5 9h7M8.5 13h7M8.5 16.5h4.2" stroke="#EAA70B" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                  <b>汇报</b>
+                </button>
+                <button class="wc-app" onclick="toast('打开流程审批')">
+                  <span class="wc-ico blu"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="m12 4.5 7.5 4.1-7.5 4.1-7.5-4.1L12 4.5Z"/><path d="m4.5 12.2 7.5 4.1 7.5-4.1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m4.5 15.8 7.5 4.1 7.5-4.1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <b>流程审批</b>
+                </button>
+                <button class="wc-app" onclick="toast('打开 OA 工作台')">
+                  <span class="wc-ico blu"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="m12 4.5 7.5 4.1-7.5 4.1-7.5-4.1L12 4.5Z"/><path d="m4.5 12.2 7.5 4.1 7.5-4.1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m4.5 15.8 7.5 4.1 7.5-4.1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <b>OA工作台</b>
+                </button>
+                <button class="wc-app" onclick="toast('打开视频会议')">
+                  <span class="wc-ico sky"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="12" rx="2.6" fill="#fff"/><path d="m7.5 15.2 3.2-4 2.4 2.8 1.9-2.2 2 3.4H7.5Z" fill="#3A7EF5"/></svg></span>
+                  <b>会议</b>
+                </button>
+                <button class="wc-app" onclick="toast('打开企业直播')">
+                  <span class="wc-ico sky"><svg width="36" height="20" viewBox="0 0 36 20"><text x="18" y="14" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff" letter-spacing=".5">LIVE</text></svg></span>
+                  <b>直播</b>
+                </button>
+                <button class="wc-app" onclick="toast('打开日程')">
+                  <span class="wc-ico sky"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4.5" y="5.5" width="15" height="14" rx="2.5" fill="#fff"/><path d="M4.5 9.8h15" stroke="#3A7EF5" stroke-width="1.7"/><circle cx="8.5" cy="13.4" r="1.1" fill="#3A7EF5"/><circle cx="12" cy="13.4" r="1.1" fill="#3A7EF5"/><circle cx="15.5" cy="13.4" r="1.1" fill="#3A7EF5"/><circle cx="8.5" cy="16.4" r="1.1" fill="#3A7EF5"/><circle cx="12" cy="16.4" r="1.1" fill="#3A7EF5"/></svg></span>
+                  <b>日程</b>
+                </button>
+                <button class="wc-app" onclick="toast('打开会议室查询')">
+                  <span class="wc-ico blu"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="m12 4.5 7.5 4.1-7.5 4.1-7.5-4.1L12 4.5Z"/><path d="m4.5 12.2 7.5 4.1 7.5-4.1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m4.5 15.8 7.5 4.1 7.5-4.1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <b>会议室查询</b>
+                </button>
+              </div>
+            </div>
+
+            <div class="wc-card" style="margin-bottom:4px">
+              <div class="wc-card-t">AI智能客服</div>
+              <div class="wc-grid">
+                <button class="wc-app" onclick="toast('打开人资智能客服')">
+                  <span class="wc-ico blu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="14" rx="2.4" fill="#fff"/><circle cx="8.5" cy="11.5" r="2" fill="#2E6AE8"/><path d="M12.5 10h5M12.5 13.5h4" stroke="#2E6AE8" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                  <b>人资智能客服</b>
+                </button>
+                <button class="wc-app" onclick="toast('打开财经智能客服')">
+                  <span class="wc-ico blu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="4.5" width="16" height="15" rx="2.4" fill="#fff"/><path d="M9.5 9 12 12l2.5-3M9 12.5h6M9 15h6M12 12v4.5" stroke="#2E6AE8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <b>财经智能客服</b>
+                </button>
+                <button class="wc-app" onclick="toast('打开 IT 智能客服')">
+                  <span class="wc-ico blu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="14" rx="2.4" fill="#fff"/><path d="M9.5 9.5 7 12l2.5 2.5M14.5 9.5 17 12l-2.5 2.5M12.6 9l-1.2 6" stroke="#2E6AE8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <b>IT智能客服</b>
+                </button>
+              </div>
+            </div>
+          </div>
+          <nav class="wc-tabbar" aria-label="企微导航">
+            <button class="wc-tab" onclick="toast('企微 · 消息')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4.5 6.5h15v10h-8.2L7 19.5v-3H4.5z"/></svg><b>消息</b></button>
+            <button class="wc-tab" onclick="toast('企微 · 邮件')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 5.5L19.5 7"/></svg><b>邮件</b></button>
+            <button class="wc-tab" onclick="toast('企微 · 文档')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5"/></svg><b>文档</b></button>
+            <button class="wc-tab on"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></svg><b>工作台</b></button>
+            <button class="wc-tab" onclick="toast('企微 · 通讯录')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9.5" y="4" width="5" height="4" rx="1"/><rect x="3.5" y="15" width="5" height="4" rx="1"/><rect x="15.5" y="15" width="5" height="4" rx="1"/><path d="M12 8v3.5M6 15v-3.5h12V15"/></svg><b>通讯录</b></button>
+          </nav>
+        </section>
+
+        <!-- 跳转鹏霄 APP 二次确认弹窗 -->
+        <div class="wc-modal" id="wcJumpModal" onclick="if(event.target===this) wcCloseJumpModal()">
+          <div class="wc-dialog" role="dialog" aria-modal="true" aria-labelledby="wcJumpTitle">
+            <div class="wc-dlg-bd">
+              <div class="wc-dlg-apps">
+                <span class="wc-dlg-ic wc">企微</span>
+                <span class="wc-dlg-arr">→</span>
+                <span class="wc-dlg-ic px">鹏霄</span>
+              </div>
+              <h4 id="wcJumpTitle">即将跳转至「鹏霄 APP」</h4>
+              <p>是否允许企业微信打开「鹏霄 APP」，进入运中工作台（移动端首页）？</p>
+            </div>
+            <div class="wc-dlg-ft">
+              <button onclick="wcCloseJumpModal()">取消</button>
+              <button onclick="wcEnterPengxiao()">允许跳转</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -9486,6 +9673,7 @@ function setBuMode(bu){
     renderTkProg();
     go(CUR_TAB);
   }
+  if(scr && scr.classList.contains('wecom-open') && typeof wcSyncUi==='function') wcSyncUi();
   if(typeof dvUpdateKpi==='function') dvUpdateKpi();
 }
 
@@ -9874,12 +10062,53 @@ function sfaToggleMoreTasks(){
 sfaSyncTaskFold();
 msgSyncBadges();
 hmInitNoticeTicker();
+function wcSyncUi(){
+  var scr=document.querySelector('.screen');
+  var isWc=!!(scr && scr.classList.contains('wecom-open'));
+  var sb=document.getElementById('sys');
+  if(sb && isWc){
+    sb.classList.remove('plain','todo','off-gray','prod-red','sfa-red');
+    sb.classList.add('cam-dark');
+  }
+  document.querySelectorAll('#entrySw button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-entry')===(isWc?'wecom':'app'));
+  });
+}
+function wcOpen(){
+  var scr=document.querySelector('.screen');
+  if(scr) scr.classList.add('wecom-open');
+  wcCloseJumpModal();
+  wcSyncUi();
+}
+function wcOpenJumpModal(){
+  var m=document.getElementById('wcJumpModal');
+  if(m) m.classList.add('on');
+}
+function wcCloseJumpModal(){
+  var m=document.getElementById('wcJumpModal');
+  if(m) m.classList.remove('on');
+}
+function wcEnterPengxiao(silent){
+  wcCloseJumpModal();
+  var scr=document.querySelector('.screen');
+  if(scr){
+    scr.classList.remove('wecom-open');
+    scr.classList.add('from-wecom');
+  }
+  if(typeof BU_MODE!=='undefined' && BU_MODE==='agent') aGo(0);
+  else go(0);
+  wcSyncUi();
+  if(!silent && typeof toast==='function') toast('已跳转至鹏霄 APP · 首页');
+}
 (function(){
   var q=new URLSearchParams(location.search);
   var bu=q.get('bu')||'tile';
   setBuMode(bu);
   var d=q.get('demo');
-  if(!d) return;
+  if(!d){ wcOpen(); return; }
+  if(d==='wecom'){ wcOpen(); return; }
+  if(d==='wecom-jump'){ wcOpen(); wcOpenJumpModal(); return; }
+  if(d==='home'){ wcEnterPengxiao(true); return; }
   if(d==='msgcenter'){ openMsgCenter(); return; }
   if(d==='msgcenter-notice'){ openMsgCenter('公司公告'); return; }
   if(d==='att-unpunched'){ setAttDemo('none'); return; }
@@ -9937,7 +10166,7 @@ hmInitNoticeTicker();
 <script>
 /* ── Online build freshness check (auto-injected for _mobile-site) ── */
 (function () {
-  var BUILD_VER = '20261215105549';
+  var BUILD_VER = '20261215111921';
   try {
     if (location.protocol === 'file:' || window.self !== window.top) return;
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
