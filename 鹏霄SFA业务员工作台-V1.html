@@ -87,8 +87,10 @@ svg{display:block}
 .tag.blue{color:var(--proc);background:var(--procbg)}
 .tag.green{color:var(--ok);background:var(--okbg)}
 .tag.orange{color:var(--warn);background:var(--warnbg)}
+.tag.indigo{color:#4F46E5;background:#EEF2FF}
 .tag.gray{color:var(--tx2);background:#F4F5F7}
 .tag i{width:4px;height:4px;border-radius:50%;background:currentColor}
+.ap-plain{font-size:11.5px;font-weight:500;color:var(--tx2);white-space:nowrap}
 .tile{display:flex;flex-direction:column;align-items:center;gap:7px;padding:1px 0 3px;position:relative}
 .tile .sq{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;position:relative}
 .tile .sq .ic{width:23px;height:23px;stroke-width:1.75}
@@ -673,7 +675,7 @@ html.embed ::-webkit-scrollbar{width:0;height:0}
 .a-bar i{display:block;height:100%;border-radius:999px;transition:width .25s ease}
 .a-r.run .a-bar i{background:var(--grad)}
 .a-r.done .a-bar i{background:var(--ok)}
-.a-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:9px 0 10px}
+.a-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:9px 0 10px}
 .kpi-rpt-ft{width:calc(100% + 28px);margin:0 -14px;padding:8px 14px;border-top:1px solid #F3F4F7;background:#FAFBFD;border-radius:0 0 13px 13px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--tx3);text-align:left;cursor:pointer}
 .kpi-rpt-ft:active{background:#F3F5F8}
 .kpi-rpt-ft span{display:inline-flex;align-items:center;gap:5px}
@@ -687,6 +689,7 @@ html.embed ::-webkit-scrollbar{width:0;height:0}
 .a-num.w b{color:var(--warn)}
 .a-num.b b{color:var(--proc)}
 .a-num.r b{color:var(--red)}
+.a-num.i b{color:#4F46E5}
 .a-num.g b{color:var(--ok)}
 .a-team-pill{margin-left:auto;display:inline-flex;align-items:center;gap:5px;height:29px;padding:0 10px;border-radius:999px;background:#fff;border:1px solid var(--bd2);font-size:11.5px;font-weight:500;color:var(--tx2);box-shadow:var(--sh);margin-bottom:2px}
 .a-team-pill:active{background:var(--canvas)}
@@ -773,6 +776,9 @@ html.embed ::-webkit-scrollbar{width:0;height:0}
 .tl-empty-btn{margin-top:10px;height:32px;padding:0 14px;border-radius:999px;background:var(--redbg);border:1px solid #F6BABA;color:var(--red);font-size:12px;font-weight:600}
 .seg.fill{gap:2px;padding:4px;border-radius:8px}
 .seg.fill button{height:29px;padding:0 2px;font-size:11.5px}
+.seg.fill.scroll{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+.seg.fill.scroll::-webkit-scrollbar{display:none}
+.seg.fill.scroll button{flex:none;padding:0 10px;white-space:nowrap}
 
 /* ===== 自定义时间段 ===== */
 .dts-mask{position:absolute;inset:0;background:rgba(15,17,21,.34);opacity:0;pointer-events:none;transition:opacity .2s;z-index:45}
@@ -809,6 +815,9 @@ html.embed ::-webkit-scrollbar{width:0;height:0}
 .tk-h .tag{flex:none;margin-top:1px}
 .tk-due{flex:none;height:19px;padding:0 6px;border-radius:4px;font-size:10px;font-weight:500;line-height:19px;margin-top:1px;white-space:nowrap}
 .tk-due.soon{background:var(--warnbg);color:var(--warn)}
+.tk-ov{flex:none;height:19px;padding:0 6px;border-radius:4px;font-size:10px;font-weight:500;line-height:17px;margin-top:1px;white-space:nowrap;box-sizing:border-box}
+.tk-ov.ing{background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA}
+.tk-ov.over{background:#FEF2F2;color:#DC2626;border:1px solid #FECACA}
 .tk-f{padding-bottom:11px;border-bottom:1px solid var(--bd)}
 .tk-row{display:flex;gap:10px;font-size:12px;line-height:1.6;margin-top:5px}
 .tk-row:first-child{margin-top:0}
@@ -1082,7 +1091,8 @@ html.embed ::-webkit-scrollbar{width:0;height:0}
 
 /* 详情头 + 任务项 + 到店签到 */
 .offp .dhead{background:#fff;padding:15px 14px 14px;border-bottom:1px solid var(--div)}
-.offp .dhead h1{font-size:16px;font-weight:600;line-height:1.4;margin-bottom:10px}
+.offp .dhead h1{font-size:16px;font-weight:600;line-height:1.4;margin-bottom:8px}
+.offp .dh-sts{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:9px}
 .offp .dh-m{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tx3);margin-bottom:5px;font-variant-numeric:tabular-nums}
 .offp .dh-m .ic{width:12px;height:12px;color:var(--tx4)}
 .offp .dh-prog{margin-top:11px;padding:10px 12px;border-radius:10px;background:#F8F9FB;border:1px solid #EEF0F4}
@@ -1878,6 +1888,9 @@ button.fm-row:active{background:#FAFBFD}
 .hm2-fw-tag.orange{background:#FFF4E5;color:#D97706}
 .hm2-fw-tag.red{background:var(--redsoft);color:var(--red)}
 .hm2-fw-tag.blue{background:var(--procbg);color:var(--proc)}
+.hm2-fw-tag.indigo{background:#EEF2FF;color:#4F46E5}
+.hm2-fw-tags{flex:none;display:inline-flex;align-items:center;gap:4px}
+.hm2-fw-aptxt{flex:none;font-size:11px;font-weight:500;color:var(--tx3);white-space:nowrap}
 .hm2-fw-meta{margin-top:7px;display:flex;flex-direction:column;gap:3.5px}
 .hm2-fw-kv{display:flex;align-items:baseline;gap:6px;font-size:11.5px;line-height:1.45}
 .hm2-fw-kv span{flex:none;color:var(--tx3)}
@@ -2290,10 +2303,11 @@ button.fm-row:active{background:#FAFBFD}
                   </div>
                 </div>
                 <div class="a-nums">
-                  <button class="a-num w" onclick="openSfaListByStatus('待完善')"><b id="tkNumFix">1</b><span>待完善</span></button>
+                  <button class="a-num w" onclick="openSfaListByStatus('待更正')"><b id="tkNumFix">1</b><span>待更正</span></button>
                   <button class="a-num b" onclick="openSfaListByStatus('执行中')"><b id="tkNumRun">3</b><span>执行中</span></button>
                   <button class="a-num r" onclick="openSfaListByStatus('待执行')"><b id="tkNumTodo">3</b><span>待执行</span></button>
-                  <button class="a-num g" onclick="openSfaListByStatus('已执行')"><b id="tkNumDone">2</b><span>已执行</span></button>
+                  <button class="a-num i" onclick="openSfaListByStatus('审核中')"><b id="tkNumRev">1</b><span>审核中</span></button>
+                  <button class="a-num g" onclick="openSfaListByStatus('已完成')"><b id="tkNumDone">2</b><span>已完成</span></button>
                 </div>
                 <button class="kpi-rpt-ft" onclick="openDataCenter('task')">
                   <span><svg class="ic"><use href="#i-chart"/></svg>任务执行与业绩数据报表</span>
@@ -2306,7 +2320,7 @@ button.fm-row:active{background:#FAFBFD}
                 <button class="bath-todo" onclick="openTodoCenter(0)">
                   <svg class="ic"><use href="#i-alert"/></svg>
                   <span class="lbl">待处理</span>
-                  <span class="tx" id="bathTodoTxt">新品培训签到表待完善 · 门店陈列自检今日截止</span>
+                  <span class="tx" id="bathTodoTxt">新品培训签到表待更正 · 门店陈列自检逾期中</span>
                   <em class="cnt" id="bathTodoCnt">4</em>
                   <svg class="ic ch"><use href="#i-chev"/></svg>
                 </button>
@@ -2537,46 +2551,50 @@ button.fm-row:active{background:#FAFBFD}
             <div class="ps todo-ps">
               <div id="tdoList">
                 <!-- 瓷砖 / 卫浴业务员待办 -->
-                <div class="card tdo" data-bu="staff" data-kind="任务" data-state="待办" data-text="湘江新区 新品培训 签到表收集 待完善 退回">
+                <div class="card tdo" data-bu="staff" data-kind="任务" data-state="待办" data-text="湘江新区 新品培训 签到表收集 待更正 退回">
                   <div class="tdo-h">
                     <span class="tdo-kind tk">SFA 任务</span>
                     <span class="tdo-t">湘江新区 · 新品培训</span>
-                    <span class="tag orange"><i></i>待完善</span>
+                    <span class="tk-ov ing">逾期中</span>
+                    <span class="tag orange"><i></i>待更正</span>
                   </div>
                   <div class="tdo-f">
                     <div class="tdo-row"><span class="tdo-k">任务对象</span><span class="tdo-v">湘江新区 · 赋能培训门店</span></div>
-                    <div class="tdo-row"><span class="tdo-k">截止时间</span><span class="tdo-v">11-28 18:00</span></div>
-                    <div class="tdo-row"><span class="tdo-k">待完善项</span><span class="tdo-v">培训签到表（需补充店长签字）</span></div>
+                    <div class="tdo-row"><span class="tdo-k">截止时间</span><span class="tdo-v">11-28 18:00（补交至 12-03）</span></div>
+                    <div class="tdo-row"><span class="tdo-k">待更正项</span><span class="tdo-v">培训签到表（需补充店长签字）</span></div>
+                    <div class="tdo-row"><span class="tdo-k">审批状态</span><span class="tdo-v ap-plain">已驳回</span></div>
                   </div>
                   <div class="tk-rej"><svg class="ic"><use href="#i-alert"/></svg>退回原因：签到表照片模糊且缺少门店负责人签字</div>
                   <div class="tdo-act">
-                    <span class="tdo-meta hot"><svg class="ic"><use href="#i-clock"/></svg>退回待重交</span>
-                    <button class="go" onclick="openTaskFromTodo('待完善')">去完善</button>
+                    <span class="tdo-meta hot"><svg class="ic"><use href="#i-clock"/></svg>逾期中可补交</span>
+                    <button class="go" onclick="openTaskFromTodo('待更正')">去更正</button>
                   </div>
                 </div>
 
-                <div class="card tdo" data-bu="staff" data-kind="任务" data-state="待办" data-text="门店陈列自检 东鹏卫浴长沙体验店 执行中 今日截止">
+                <div class="card tdo" data-bu="staff" data-kind="任务" data-state="待办" data-text="门店陈列自检 东鹏卫浴长沙体验店 执行中 逾期中">
                   <div class="tdo-h">
                     <span class="tdo-kind tk">SFA 任务</span>
                     <span class="tdo-t">门店陈列自检</span>
+                    <span class="tk-ov ing">逾期中</span>
                     <span class="tag blue"><i></i>执行中</span>
                   </div>
                   <div class="tdo-f">
                     <div class="tdo-row"><span class="tdo-k">任务对象</span><span class="tdo-v">东鹏卫浴 · 长沙体验店</span></div>
-                    <div class="tdo-row"><span class="tdo-k">截止时间</span><span class="tdo-v">11-29 18:00</span></div>
+                    <div class="tdo-row"><span class="tdo-k">截止时间</span><span class="tdo-v">11-29 18:00（补交至 12-02）</span></div>
                     <div class="tdo-row"><span class="tdo-k">当前进度</span><span class="tdo-v">已完成 1 / 3 项任务</span></div>
+                    <div class="tdo-row"><span class="tdo-k">审批状态</span><span class="tdo-v ap-plain">无需审批（免审批）</span></div>
                   </div>
                   <div class="tdo-act">
-                    <span class="tdo-meta hot"><svg class="ic"><use href="#i-clock"/></svg>今日 18:00 截止</span>
+                    <span class="tdo-meta hot"><svg class="ic"><use href="#i-clock"/></svg>补交期进行中</span>
                     <button class="go" onclick="openTaskFromTodo('执行中')">继续执行</button>
                   </div>
                 </div>
 
-                <div class="card tdo" data-bu="staff" data-id="XG260920001" data-kind="审批" data-state="待办" data-text="订单修改审批 XG260920001 长沙浩博建材贸易有限公司">
+                <div class="card tdo" data-bu="staff" data-id="XG260920001" data-kind="审批" data-state="待办" data-text="订单修改审批 XG260920001 长沙浩博建材贸易有限公司 审核中">
                   <div class="tdo-h">
                     <span class="tdo-kind ap">审批事项</span>
                     <span class="tdo-t">订单修改审批</span>
-                    <span class="tag blue"><i></i>待审批</span>
+                    <span class="ap-plain">审核中</span>
                   </div>
                   <div class="tdo-f">
                     <div class="tdo-row"><span class="tdo-k">申请客户</span><span class="tdo-v">长沙浩博建材贸易有限公司</span></div>
@@ -2590,11 +2608,11 @@ button.fm-row:active{background:#FAFBFD}
                   </div>
                 </div>
 
-                <div class="card tdo" data-bu="staff" data-id="HS2608170001" data-kind="审批" data-state="待办" data-text="活动政策升档审批 HS2608170001 长沙浩博建材贸易有限公司">
+                <div class="card tdo" data-bu="staff" data-id="HS2608170001" data-kind="审批" data-state="待办" data-text="活动政策升档审批 HS2608170001 长沙浩博建材贸易有限公司 审核中">
                   <div class="tdo-h">
                     <span class="tdo-kind ap">审批事项</span>
                     <span class="tdo-t">活动政策升档审批</span>
-                    <span class="tag blue"><i></i>待审批</span>
+                    <span class="ap-plain">审核中</span>
                   </div>
                   <div class="tdo-f">
                     <div class="tdo-row"><span class="tdo-k">申请客户</span><span class="tdo-v">长沙浩博建材贸易有限公司</span></div>
@@ -2608,7 +2626,7 @@ button.fm-row:active{background:#FAFBFD}
                   </div>
                 </div>
 
-                <!-- 卫浴经销商客代专属待办（与首屏 2 条网点任务口径完全一致） -->
+                <!-- 卫浴经销商客代专属待办（与首屏网点任务口径完全一致） -->
                 <div class="card tdo" data-bu="agent" data-kind="任务" data-state="待办" data-text="网点陈列标准复核 东鹏网点 金华婺城二店 执行中">
                   <div class="tdo-h">
                     <span class="tdo-kind tk">网点任务</span>
@@ -2619,6 +2637,7 @@ button.fm-row:active{background:#FAFBFD}
                     <div class="tdo-row"><span class="tdo-k">所属网点</span><span class="tdo-v">东鹏网点 · 金华婺城二店</span></div>
                     <div class="tdo-row"><span class="tdo-k">执行时间</span><span class="tdo-v">11-26 09:00 至 12-02 18:00</span></div>
                     <div class="tdo-row"><span class="tdo-k">当前进度</span><span class="tdo-v">已完成 1 / 2 项巡检</span></div>
+                    <div class="tdo-row"><span class="tdo-k">审批状态</span><span class="tdo-v ap-plain">无需审批（免审批）</span></div>
                   </div>
                   <div class="tdo-act">
                     <span class="tdo-meta hot"><svg class="ic"><use href="#i-clock"/></svg>待继续提交</span>
@@ -2630,25 +2649,25 @@ button.fm-row:active{background:#FAFBFD}
                   <div class="tdo-h">
                     <span class="tdo-kind tk">网点任务</span>
                     <span class="tdo-t">11 月竞品价格采集</span>
-                    <span class="tag red"><i></i>待执行</span>
+                    <span class="tag gray"><i></i>待执行</span>
                   </div>
                   <div class="tdo-f">
                     <div class="tdo-row"><span class="tdo-k">所属网点</span><span class="tdo-v">东鹏网点 · 金华婺城店</span></div>
                     <div class="tdo-row"><span class="tdo-k">执行时间</span><span class="tdo-v">11-27 09:00 至 12-03 18:00</span></div>
-                    <div class="tdo-row"><span class="tdo-k">任务内容</span><span class="tdo-v">竞品主力 SKU 零售价与促销拍照</span></div>
+                    <div class="tdo-row"><span class="tdo-k">审批状态</span><span class="tdo-v ap-plain">审核中（提交后进入）</span></div>
                   </div>
                   <div class="tdo-act">
-                    <span class="tdo-meta">尚未开始</span>
+                    <span class="tdo-meta">未逾期</span>
                     <button class="go" onclick="openTaskList('网点任务','待执行',true)">去执行</button>
                   </div>
                 </div>
 
                 <!-- 已处理记录 -->
-                <div class="card tdo" data-bu="staff" data-kind="审批" data-state="已办" data-text="客户授信额度调整 XG2608150008 审批通过">
+                <div class="card tdo" data-bu="staff" data-kind="审批" data-state="已办" data-text="客户授信额度调整 XG2608150008 已通过">
                   <div class="tdo-h">
                     <span class="tdo-kind ap">审批事项</span>
                     <span class="tdo-t">客户授信额度调整</span>
-                    <span class="tag green"><i></i>已通过</span>
+                    <span class="ap-plain">已通过</span>
                   </div>
                   <div class="tdo-f">
                     <div class="tdo-row"><span class="tdo-k">申请客户</span><span class="tdo-v">长沙浩博建材贸易有限公司</span></div>
@@ -2657,33 +2676,33 @@ button.fm-row:active{background:#FAFBFD}
                   </div>
                 </div>
 
-                <div class="card tdo" data-bu="staff" data-kind="任务" data-state="已办" data-text="卫浴物料上刊复核 东鹏卫浴 东莞旗舰店 已执行 2/2">
+                <div class="card tdo" data-bu="staff" data-kind="任务" data-state="已办" data-text="卫浴物料上刊复核 东鹏卫浴 东莞旗舰店 已完成 2/2">
                   <div class="tdo-h">
                     <span class="tdo-kind tk">SFA 任务</span>
                     <span class="tdo-t">卫浴物料上刊复核</span>
-                    <span class="tag green"><i></i>已执行</span>
+                    <span class="tag green"><i></i>已完成</span>
                   </div>
                   <div class="tdo-f">
                     <div class="tdo-row"><span class="tdo-k">任务对象</span><span class="tdo-v">东鹏卫浴 · 东莞旗舰店</span></div>
                     <div class="tdo-row"><span class="tdo-k">执行时间</span><span class="tdo-v">11-20 09:00 至 11-25 18:00</span></div>
-                    <div class="tdo-row"><span class="tdo-k">完成情况</span><span class="tdo-v">2 / 2 项已验收</span></div>
+                    <div class="tdo-row"><span class="tdo-k">审批状态</span><span class="tdo-v ap-plain">已通过</span></div>
                   </div>
                   <div class="tdo-act">
                     <span class="tdo-meta">已完成归档</span>
-                    <button class="sub" onclick="openTaskFromTodo('已执行')">查看任务</button>
+                    <button class="sub" onclick="openTaskFromTodo('已完成')">查看任务</button>
                   </div>
                 </div>
 
-                <div class="card tdo" data-bu="agent" data-kind="任务" data-state="已办" data-text="10 月网点门头巡检 东鹏网点 义乌建材城 已执行">
+                <div class="card tdo" data-bu="agent" data-kind="任务" data-state="已办" data-text="10 月网点门头巡检 东鹏网点 义乌建材城 已完成">
                   <div class="tdo-h">
                     <span class="tdo-kind tk">网点任务</span>
                     <span class="tdo-t">10 月网点门头巡检</span>
-                    <span class="tag green"><i></i>已执行</span>
+                    <span class="tag green"><i></i>已完成</span>
                   </div>
                   <div class="tdo-f">
                     <div class="tdo-row"><span class="tdo-k">所属网点</span><span class="tdo-v">东鹏网点 · 义乌建材城店</span></div>
                     <div class="tdo-row"><span class="tdo-k">完成时间</span><span class="tdo-v">2026-10-28 15:40</span></div>
-                    <div class="tdo-row"><span class="tdo-k">完成情况</span><span class="tdo-v">门头与展板照片已验收</span></div>
+                    <div class="tdo-row"><span class="tdo-k">审批状态</span><span class="tdo-v ap-plain">已通过</span></div>
                   </div>
                 </div>
               </div>
@@ -2708,195 +2727,277 @@ button.fm-row:active{background:#FAFBFD}
                 <button class="fbtn" id="tlSortBtn" onclick="openTlSortSheet()" title="排序"><svg class="ic"><use href="#i-sort"/></svg><i class="fdot"></i></button>
               </div>
               <div class="tl-ctxbar" id="tlCtxBar"></div>
-              <div class="seg fill" id="tlSeg">
+              <div class="seg fill scroll" id="tlSeg">
                 <button class="on" onclick="seg(this);tlFilter()">全部 <em>9</em></button>
-                <button onclick="seg(this);tlFilter()">待执行 <em>3</em></button>
+                <button onclick="seg(this);tlFilter()">待开始 <em>1</em></button>
+                <button onclick="seg(this);tlFilter()">待执行 <em>2</em></button>
                 <button onclick="seg(this);tlFilter()">执行中 <em>3</em></button>
-                <button onclick="seg(this);tlFilter()">待完善 <em>1</em></button>
-                <button onclick="seg(this);tlFilter()">已执行 <em>2</em></button>
+                <button onclick="seg(this);tlFilter()">审核中 <em>1</em></button>
+                <button onclick="seg(this);tlFilter()">待更正 <em>1</em></button>
+                <button onclick="seg(this);tlFilter()">已完成 <em>2</em></button>
               </div>
               <div class="itf" id="tlItf"></div>
               <div id="tlCards">
-              <div class="card tk" data-bu="bath" data-st="执行中" data-type="门店任务(零售)" data-items="上样打卡|卫浴物料上刊|门店客流登记">
-                <div class="tk-h"><span class="tk-n">门店陈列自检</span><span class="tk-due soon">近 7 日截止</span><span class="tag blue"><i></i>执行中</span></div>
+              <div class="card tk" data-bu="bath" data-st="执行中" data-ov="逾期中" data-ap="无需审批（免审批）" data-type="门店任务(零售)" data-items="上样打卡|卫浴物料上刊|门店客流登记">
+                <div class="tk-h"><span class="tk-n">门店陈列自检</span><span class="tk-ov ing">逾期中</span><span class="tag blue"><i></i>执行中</span></div>
                 <div class="tk-f">
                   <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏卫浴·长沙体验店</span></div>
                   <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
                   <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-24 09:00 至 11-29 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">无需审批（免审批）</span></div>
                 </div>
                 <div class="tk-its">
                   <div class="tk-ih"><b>任务项</b><em><b>1</b><span>/3</span></em></div>
                   <div class="tk-chips"><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>上样打卡</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>卫浴物料上刊</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>门店客流登记</span></span></div>
                 </div>
               </div>
-              <div class="card tk" data-bu="bath" data-st="待完善" data-type="赋能任务" data-items="签到表收集|培训材料上传">
-                <div class="tk-h"><span class="tk-n">湘江新区 · 新品培训</span><span class="tag orange"><i></i>待完善</span></div>
+              <div class="card tk" data-bu="bath" data-st="待更正" data-ov="逾期中" data-ap="已驳回" data-type="赋能任务" data-items="签到表收集|培训材料上传">
+                <div class="tk-h"><span class="tk-n">湘江新区 · 新品培训</span><span class="tk-ov ing">逾期中</span><span class="tag orange"><i></i>待更正</span></div>
                 <div class="tk-rej"><svg class="ic"><use href="#i-alert"/></svg>退回原因：签到表照片模糊，请重拍后重新提交</div>
                 <div class="tk-f">
                   <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">湘江新区 · 新品培训</span></div>
                   <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
                   <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-22 09:00 至 11-28 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">已驳回</span></div>
                 </div>
                 <div class="tk-its">
                   <div class="tk-ih"><b>任务项</b><em><b>1</b><span>/2</span></em></div>
-                  <div class="tk-chips"><span class="tki rej"><i><svg class="ic"><use href="#i-close"/></svg></i><span>签到表收集 · 待完善</span></span><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>培训材料上传</span></span></div>
+                  <div class="tk-chips"><span class="tki rej"><i><svg class="ic"><use href="#i-close"/></svg></i><span>签到表收集 · 待更正</span></span><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>培训材料上传</span></span></div>
                 </div>
               </div>
-              <div class="card tk" data-bu="bath" data-st="待执行" data-type="网点任务" data-items="竞品价格采集|陈列照片上传">
+              <div class="card tk" data-bu="bath" data-st="待执行" data-ov="未逾期" data-ap="审核中" data-type="网点任务" data-items="竞品价格采集|陈列照片上传">
                 <div class="tk-h"><span class="tk-n">11 月竞品价格采集</span><span class="tag gray"><i></i>待执行</span></div>
                 <div class="tk-f">
                   <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏网点·金华婺城店</span></div>
                   <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
                   <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-27 09:00 至 12-01 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">审核中（提交后进入）</span></div>
                 </div>
                 <div class="tk-its">
                   <div class="tk-ih"><b>任务项</b><em><b>0</b><span>/2</span></em></div>
                   <div class="tk-chips"><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>竞品价格采集</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>陈列照片上传</span></span></div>
                 </div>
               </div>
-              <div class="card tk" data-bu="bath" data-st="已执行" data-type="门店任务(家装)" data-items="物料上刊照片|位置复核">
-                <div class="tk-h"><span class="tk-n">卫浴物料上刊复核</span><span class="tag green"><i></i>已执行</span></div>
+              <div class="card tk" data-bu="bath" data-st="审核中" data-ov="未逾期" data-ap="审核中" data-type="门店任务(家装)" data-items="上样打卡|物料上刊照片">
+                <div class="tk-h"><span class="tk-n">华美装饰 · 新春样品核查</span><span class="tag indigo"><i></i>审核中</span></div>
                 <div class="tk-f">
-                  <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏卫浴·东莞旗舰店</span></div>
+                  <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">华美装饰 · 麓谷体验馆</span></div>
                   <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
-                  <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-20 09:00 至 11-25 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-25 09:00 至 11-30 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">审核中</span></div>
                 </div>
                 <div class="tk-its">
                   <div class="tk-ih"><b>任务项</b><em><b>2</b><span>/2</span></em></div>
-                  <div class="tk-chips"><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>物料上刊照片</span></span><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>位置复核</span></span></div>
+                  <div class="tk-chips"><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>上样打卡</span></span><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>物料上刊照片</span></span></div>
                 </div>
               </div>
-              <div class="card tk" data-bu="bath" data-st="待执行" data-type="门店任务(零售)" data-items="上样打卡|物料上刊信息项">
-                <div class="tk-h"><span class="tk-n">东鹏卫浴 · 长沙体验店新品上样</span><span class="tk-due soon">近 7 日截止</span><span class="tag gray"><i></i>待执行</span></div>
+              <div class="card tk" data-bu="bath" data-st="待开始" data-ov="未逾期" data-ap="无需审批（免审批）" data-type="门店任务(零售)" data-items="上样打卡|物料上刊信息项">
+                <div class="tk-h"><span class="tk-n">东鹏卫浴 · 12 月新品预热上样</span><span class="tag gray"><i></i>待开始</span></div>
                 <div class="tk-f">
                   <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏卫浴 · 长沙体验店</span></div>
                   <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
-                  <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-27 09:00 至 12-02 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">12-01 09:00 至 12-07 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">无需审批（免审批）</span></div>
                 </div>
                 <div class="tk-its">
                   <div class="tk-ih"><b>任务项</b><em><b>0</b><span>/2</span></em></div>
                   <div class="tk-chips"><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>上样打卡</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>物料上刊信息项</span></span></div>
                 </div>
               </div>
-              <div class="card tk" data-bu="bath" data-st="执行中" data-type="门店任务(零售)" data-items="物料上刊|陈列照片上传">
+              <div class="card tk" data-bu="bath" data-st="已完成" data-ov="未逾期" data-ap="已通过" data-type="门店任务(家装)" data-items="物料上刊照片|位置复核">
+                <div class="tk-h"><span class="tk-n">卫浴物料上刊复核</span><span class="tag green"><i></i>已完成</span></div>
+                <div class="tk-f">
+                  <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏卫浴·东莞旗舰店</span></div>
+                  <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
+                  <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-20 09:00 至 11-25 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">已通过</span></div>
+                </div>
+                <div class="tk-its">
+                  <div class="tk-ih"><b>任务项</b><em><b>2</b><span>/2</span></em></div>
+                  <div class="tk-chips"><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>物料上刊照片</span></span><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>位置复核</span></span></div>
+                </div>
+              </div>
+              <div class="card tk" data-bu="bath" data-st="待执行" data-ov="已逾期" data-ap="已撤回" data-type="门店任务(零售)" data-items="上样打卡|物料上刊信息项">
+                <div class="tk-h"><span class="tk-n">东鹏卫浴 · 株洲店陈列补充</span><span class="tk-ov over">已逾期</span><span class="tag gray"><i></i>待执行</span></div>
+                <div class="tk-f">
+                  <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏卫浴 · 株洲天元店</span></div>
+                  <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
+                  <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-18 09:00 至 11-24 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">已撤回</span></div>
+                </div>
+                <div class="tk-its">
+                  <div class="tk-ih"><b>任务项</b><em><b>0</b><span>/2</span></em></div>
+                  <div class="tk-chips"><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>上样打卡</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>物料上刊信息项</span></span></div>
+                </div>
+              </div>
+              <div class="card tk" data-bu="bath" data-st="执行中" data-ov="未逾期" data-ap="无需审批（免审批）" data-type="门店任务(零售)" data-items="物料上刊|陈列照片上传">
                 <div class="tk-h"><span class="tk-n">零售门店物料巡检</span><span class="tag blue"><i></i>执行中</span></div>
                 <div class="tk-f">
-                  <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏瓷砖 · 星沙旗舰店</span></div>
+                  <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏卫浴 · 星沙旗舰店</span></div>
                   <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
                   <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-25 09:00 至 11-30 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">无需审批（免审批）</span></div>
                 </div>
                 <div class="tk-its">
                   <div class="tk-ih"><b>任务项</b><em><b>1</b><span>/2</span></em></div>
                   <div class="tk-chips"><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>物料上刊</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>陈列照片上传</span></span></div>
                 </div>
               </div>
-              <div class="card tk" data-bu="bath" data-st="执行中" data-type="网点任务" data-items="陈列照片上传|门店客流登记">
+              <div class="card tk" data-bu="bath" data-st="执行中" data-ov="未逾期" data-ap="无需审批（免审批）" data-type="网点任务" data-items="陈列照片上传|门店客流登记">
                 <div class="tk-h"><span class="tk-n">网点陈列标准复核</span><span class="tag blue"><i></i>执行中</span></div>
                 <div class="tk-f">
                   <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏网点 · 金华婺城二店</span></div>
                   <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
                   <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-26 09:00 至 12-01 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">无需审批（免审批）</span></div>
                 </div>
                 <div class="tk-its">
                   <div class="tk-ih"><b>任务项</b><em><b>1</b><span>/2</span></em></div>
                   <div class="tk-chips"><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>陈列照片上传</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>门店客流登记</span></span></div>
                 </div>
               </div>
-              <div class="card tk" data-bu="bath" data-st="待执行" data-type="门店任务(家装)" data-items="上样打卡|门店客流登记">
-                <div class="tk-h"><span class="tk-n">家和装饰 · 雨花店门店自检</span><span class="tk-due soon">近 7 日截止</span><span class="tag gray"><i></i>待执行</span></div>
-                <div class="tk-f">
-                  <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">家和装饰 · 雨花店</span></div>
-                  <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
-                  <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-28 09:00 至 12-03 18:00</span></div>
-                </div>
-                <div class="tk-its">
-                  <div class="tk-ih"><b>任务项</b><em><b>0</b><span>/2</span></em></div>
-                  <div class="tk-chips"><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>上样打卡</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>门店客流登记</span></span></div>
-                </div>
-              </div>
-              <div class="card tk" data-bu="bath" data-st="已执行" data-type="赋能任务" data-items="培训材料上传|签到表收集">
-                <div class="tk-h"><span class="tk-n">三季度渠道政策宣贯</span><span class="tag green"><i></i>已执行</span></div>
+              <div class="card tk" data-bu="bath" data-st="已完成" data-ov="未逾期" data-ap="已通过" data-type="赋能任务" data-items="培训材料上传|签到表收集">
+                <div class="tk-h"><span class="tk-n">三季度渠道政策宣贯</span><span class="tag green"><i></i>已完成</span></div>
                 <div class="tk-f">
                   <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">浙北子公司 · 零售督导组</span></div>
                   <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
                   <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-16 09:00 至 11-21 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">已通过</span></div>
                 </div>
                 <div class="tk-its">
                   <div class="tk-ih"><b>任务项</b><em><b>2</b><span>/2</span></em></div>
                   <div class="tk-chips"><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>培训材料上传</span></span><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>签到表收集</span></span></div>
                 </div>
               </div>
-              <div class="card tk" data-bu="tile" data-st="执行中" data-type="门店任务" data-items="门店信息校正|S/A级活动|上样打卡|巡店">
-                <div class="tk-h"><span class="tk-n">11 月核心门店巡检与活动核查</span><span class="tk-due soon">近 7 日截止</span><span class="tag blue"><i></i>执行中</span></div>
+              <div class="card tk" data-bu="bath" data-st="已取消" data-ov="未逾期" data-ap="无需审批（免审批）" data-type="门店任务(家装)" data-items="上样打卡">
+                <div class="tk-h"><span class="tk-n">临时下架门店取消任务（默认隐藏）</span><span class="tag gray"><i></i>已取消</span></div>
+                <div class="tk-f">
+                  <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">家和装饰 · 临时撤店</span></div>
+                  <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
+                  <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-12 09:00 至 11-15 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">无需审批（免审批）</span></div>
+                </div>
+                <div class="tk-its">
+                  <div class="tk-ih"><b>任务项</b><em><b>0</b><span>/1</span></em></div>
+                  <div class="tk-chips"><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>上样打卡</span></span></div>
+                </div>
+              </div>
+              <div class="card tk" data-bu="tile" data-st="执行中" data-ov="未逾期" data-ap="无需审批（免审批）" data-type="门店任务" data-items="门店信息校正|S/A级活动|上样打卡|巡店">
+                <div class="tk-h"><span class="tk-n">11 月核心门店巡检与活动核查</span><span class="tag blue"><i></i>执行中</span></div>
                 <div class="tk-f">
                   <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏瓷砖 · 星沙旗舰店</span></div>
                   <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
                   <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-24 09:00 至 11-29 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">无需审批（免审批）</span></div>
                 </div>
                 <div class="tk-its">
                   <div class="tk-ih"><b>任务项</b><em><b>2</b><span>/4</span></em></div>
                   <div class="tk-chips"><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>门店信息校正</span></span><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>S/A级活动</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>上样打卡</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>巡店</span></span></div>
                 </div>
               </div>
-              <div class="card tk" data-bu="tile" data-st="待完善" data-type="门店任务" data-items="上样打卡|门店信息校正|巡店">
-                <div class="tk-h"><span class="tk-n">东鹏瓷砖 · 红星美凯龙店新品上样</span><span class="tag orange"><i></i>待完善</span></div>
+              <div class="card tk" data-bu="tile" data-st="待更正" data-ov="逾期中" data-ap="已驳回" data-type="门店任务" data-items="上样打卡|门店信息校正|巡店">
+                <div class="tk-h"><span class="tk-n">东鹏瓷砖 · 红星美凯龙店新品上样</span><span class="tk-ov ing">逾期中</span><span class="tag orange"><i></i>待更正</span></div>
                 <div class="tk-rej"><svg class="ic"><use href="#i-alert"/></svg>退回原因：上样产品细节照不够清晰，请重拍后重新提交</div>
                 <div class="tk-f">
                   <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏瓷砖 · 长沙红星美凯龙店</span></div>
                   <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
                   <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-22 09:00 至 11-28 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">已驳回</span></div>
                 </div>
                 <div class="tk-its">
                   <div class="tk-ih"><b>任务项</b><em><b>1</b><span>/3</span></em></div>
-                  <div class="tk-chips"><span class="tki rej"><i><svg class="ic"><use href="#i-close"/></svg></i><span>上样打卡 · 待完善</span></span><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>门店信息校正</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>巡店</span></span></div>
+                  <div class="tk-chips"><span class="tki rej"><i><svg class="ic"><use href="#i-close"/></svg></i><span>上样打卡 · 待更正</span></span><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>门店信息校正</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>巡店</span></span></div>
                 </div>
               </div>
-              <div class="card tk" data-bu="tile" data-st="待执行" data-type="门店任务" data-items="S/A级活动|门店信息校正|上样打卡|巡店">
-                <div class="tk-h"><span class="tk-n">年底 S/A 级促销活动落地检查</span><span class="tk-due soon">近 7 日截止</span><span class="tag gray"><i></i>待执行</span></div>
+              <div class="card tk" data-bu="tile" data-st="待执行" data-ov="已逾期" data-ap="已撤回" data-type="门店任务" data-items="S/A级活动|门店信息校正|上样打卡|巡店">
+                <div class="tk-h"><span class="tk-n">年底 S/A 级促销活动落地检查</span><span class="tk-ov over">已逾期</span><span class="tag gray"><i></i>待执行</span></div>
                 <div class="tk-f">
                   <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏瓷砖 · 嘉兴建材市场专卖店</span></div>
                   <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
-                  <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-27 09:00 至 12-02 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-18 09:00 至 11-24 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">已撤回</span></div>
                 </div>
                 <div class="tk-its">
                   <div class="tk-ih"><b>任务项</b><em><b>0</b><span>/4</span></em></div>
                   <div class="tk-chips"><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>S/A级活动</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>门店信息校正</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>上样打卡</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>巡店</span></span></div>
                 </div>
               </div>
-              <div class="card tk" data-bu="tile" data-st="已执行" data-type="门店任务" data-items="门店信息校正|巡店">
-                <div class="tk-h"><span class="tk-n">11 月上旬门店信息核对与巡店</span><span class="tag green"><i></i>已执行</span></div>
+              <div class="card tk" data-bu="tile" data-st="审核中" data-ov="未逾期" data-ap="审核中" data-type="门店任务" data-items="门店信息校正|上样打卡">
+                <div class="tk-h"><span class="tk-n">东鹏瓷砖 · 万家丽店新品陈列复核</span><span class="tag indigo"><i></i>审核中</span></div>
+                <div class="tk-f">
+                  <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏瓷砖 · 长沙万家丽旗舰店</span></div>
+                  <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
+                  <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-25 09:00 至 11-30 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">审核中</span></div>
+                </div>
+                <div class="tk-its">
+                  <div class="tk-ih"><b>任务项</b><em><b>2</b><span>/2</span></em></div>
+                  <div class="tk-chips"><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>门店信息校正</span></span><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>上样打卡</span></span></div>
+                </div>
+              </div>
+              <div class="card tk" data-bu="tile" data-st="待开始" data-ov="未逾期" data-ap="无需审批（免审批）" data-type="门店任务" data-items="S/A级活动|巡店">
+                <div class="tk-h"><span class="tk-n">12 月新品上样专场巡检</span><span class="tag gray"><i></i>待开始</span></div>
+                <div class="tk-f">
+                  <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏瓷砖 · 杭州新时代旗舰店</span></div>
+                  <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
+                  <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">12-01 09:00 至 12-07 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">无需审批（免审批）</span></div>
+                </div>
+                <div class="tk-its">
+                  <div class="tk-ih"><b>任务项</b><em><b>0</b><span>/2</span></em></div>
+                  <div class="tk-chips"><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>S/A级活动</span></span><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>巡店</span></span></div>
+                </div>
+              </div>
+              <div class="card tk" data-bu="tile" data-st="已完成" data-ov="未逾期" data-ap="已通过" data-type="门店任务" data-items="门店信息校正|巡店">
+                <div class="tk-h"><span class="tk-n">11 月上旬门店信息核对与巡店</span><span class="tag green"><i></i>已完成</span></div>
                 <div class="tk-f">
                   <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏瓷砖 · 杭州新时代旗舰店</span></div>
                   <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
                   <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-16 09:00 至 11-21 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">已通过</span></div>
                 </div>
                 <div class="tk-its">
                   <div class="tk-ih"><b>任务项</b><em><b>2</b><span>/2</span></em></div>
                   <div class="tk-chips"><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>门店信息校正</span></span><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>巡店</span></span></div>
                 </div>
               </div>
-              <div class="card tk" data-bu="tile" data-st="执行中" data-type="巡店任务" data-items="巡店">
+              <div class="card tk" data-bu="tile" data-st="执行中" data-ov="未逾期" data-ap="无需审批（免审批）" data-type="巡店任务" data-items="巡店">
                 <div class="tk-h"><span class="tk-n">零售自主巡店 · 东鹏瓷砖望城旗舰店</span><span class="tag blue"><i></i>执行中</span></div>
                 <div class="tk-f">
                   <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏瓷砖 · 望城旗舰店</span></div>
                   <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
                   <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-26 09:00 至 11-30 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">无需审批（免审批）</span></div>
                 </div>
                 <div class="tk-its">
                   <div class="tk-ih"><b>任务项</b><em><b>0</b><span>/1</span></em></div>
                   <div class="tk-chips"><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>巡店</span></span></div>
                 </div>
               </div>
-              <div class="card tk" data-bu="tile" data-st="已执行" data-type="巡店任务" data-items="巡店">
-                <div class="tk-h"><span class="tk-n">零售自主巡店 · 东鹏瓷砖岳阳步行街店</span><span class="tag green"><i></i>已执行</span></div>
+              <div class="card tk" data-bu="tile" data-st="已完成" data-ov="未逾期" data-ap="无需审批（免审批）" data-type="巡店任务" data-items="巡店">
+                <div class="tk-h"><span class="tk-n">零售自主巡店 · 东鹏瓷砖岳阳步行街店</span><span class="tag green"><i></i>已完成</span></div>
                 <div class="tk-f">
                   <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏瓷砖 · 岳阳步行街店</span></div>
                   <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
                   <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-20 09:00 至 11-25 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">无需审批（免审批）</span></div>
                 </div>
                 <div class="tk-its">
                   <div class="tk-ih"><b>任务项</b><em><b>1</b><span>/1</span></em></div>
                   <div class="tk-chips"><span class="tki on"><i><svg class="ic"><use href="#i-check"/></svg></i><span>巡店</span></span></div>
+                </div>
+              </div>
+              <div class="card tk" data-bu="tile" data-st="已取消" data-ov="未逾期" data-ap="无需审批（免审批）" data-type="门店任务" data-items="巡店">
+                <div class="tk-h"><span class="tk-n">门店闭店取消任务（默认隐藏）</span><span class="tag gray"><i></i>已取消</span></div>
+                <div class="tk-f">
+                  <div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">东鹏瓷砖 · 已撤柜门店</span></div>
+                  <div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>
+                  <div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">11-12 09:00 至 11-15 18:00</span></div>
+                  <div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">无需审批（免审批）</span></div>
+                </div>
+                <div class="tk-its">
+                  <div class="tk-ih"><b>任务项</b><em><b>0</b><span>/1</span></em></div>
+                  <div class="tk-chips"><span class="tki"><i><svg class="ic"><use href="#i-check"/></svg></i><span>巡店</span></span></div>
                 </div>
               </div>
               </div>
@@ -2918,6 +3019,7 @@ button.fm-row:active{background:#FAFBFD}
             <div class="page-scroll scroll-pad" style="padding:0 0 92px">
               <div class="dhead">
                 <h1 id="dtTitle">门店陈列自检</h1>
+                <div class="dh-sts" id="dtStatusRow"></div>
                 <div class="dh-m" id="dtObj"><i data-i="store"></i><span>东鹏卫浴·长沙体验店</span></div>
                 <div class="dh-m" id="dtTime"><i data-i="clock"></i><span>2026-11-24 09:00 至 2026-11-29 18:00</span></div>
                 <div class="dh-prog" id="dtProg"></div>
@@ -3067,8 +3169,8 @@ button.fm-row:active{background:#FAFBFD}
                 </div>
               </div>
               <div class="fgrp" id="enfMeta" style="display:none">
-                <div class="frow ro"><span class="fl">执行状态</span><span class="fv"><span class="tag green"><i></i>已提交</span></span></div>
-                <div class="frow ro"><span class="fl">审批状态</span><span class="fv"><span class="tag orange"><i></i>待审批</span></span></div>
+                <div class="frow ro"><span class="fl">执行状态</span><span class="fv"><span class="tag green" id="enfExecSt"><i></i>已完成</span></span></div>
+                <div class="frow ro"><span class="fl">审批状态</span><span class="fv"><span class="val" id="enfApprSt">审核中</span></span></div>
                 <div class="frow ro"><span class="fl">提交时间</span><span class="fv"><span class="val" id="enfTime" style="font-variant-numeric:tabular-nums">—</span></span></div>
               </div>
               <div class="sg" id="enfSign" style="margin:10px 0 0">
@@ -3124,8 +3226,8 @@ button.fm-row:active{background:#FAFBFD}
             </div>
             <div class="page-scroll scroll-pad" style="padding:12px 14px 92px">
               <div class="fgrp" style="margin-top:0">
-                <div class="frow ro"><span class="fl">执行状态</span><span class="fv"><span class="tag green"><i></i>已提交</span></span></div>
-                <div class="frow ro"><span class="fl">审批状态</span><span class="fv"><span class="tag orange"><i></i>待审批</span></span></div>
+                <div class="frow ro"><span class="fl">执行状态</span><span class="fv"><span class="tag indigo" id="ivExecSt"><i></i>审核中</span></span></div>
+                <div class="frow ro"><span class="fl">审批状态</span><span class="fv"><span class="val" id="ivApprSt">审核中</span></span></div>
                 <div class="frow ro"><span class="fl">提交人</span><span class="fv"><span class="val">林文凯</span></span></div>
                 <div class="frow ro"><span class="fl">提交时间</span><span class="fv"><span class="val" style="font-variant-numeric:tabular-nums">2026-11-26 15:26</span></span></div>
                 <div class="frow ro"><span class="fl">结果版本</span><span class="fv"><span class="val" style="color:#8A9199">v2 · 保留历史版本</span></span></div>
@@ -3405,7 +3507,7 @@ button.fm-row:active{background:#FAFBFD}
                     <em id="dvtOverSub">逾期率 6.5%</em>
                   </div>
                   <div class="card">
-                    <span>退回待完善</span>
+                    <span>待更正任务</span>
                     <b id="dvtFixCnt" style="color:var(--warn)">4<i>项</i></b>
                     <em id="dvtFixSub">一次通过率 91.3%</em>
                   </div>
@@ -4221,23 +4323,29 @@ function pick(el){
   el.classList.add('on');
   mtRender(el.getAttribute('data-f')||'全部待办');
 }
-/* ---------- 我的任务：单行客观筛选 + 确定性排序（待完善 → 执行中 → 待执行） ---------- */
-var MT_ORD={'待完善':0,'执行中':1,'待执行':2,'已执行':3};
-function buTaskCards(){
+/* ---------- 我的任务：单行客观筛选 + 确定性排序（待更正 → 执行中 → 待执行 → 审核中 → 待开始 → 已完成） ---------- */
+var MT_ORD={'待更正':0,'执行中':1,'待执行':2,'审核中':3,'待开始':4,'已完成':5,'已取消':9};
+function tkStCls(st){
+  return st==='已完成'?'green':(st==='审核中'?'indigo':(st==='执行中'?'blue':(st==='待更正'?'orange':'gray')));
+}
+function buTaskCards(includeCancelled){
   var mode=(typeof BU_MODE!=='undefined')?BU_MODE:'tile';
   var all=[].slice.call(document.querySelectorAll('#tlCards .card.tk'));
+  if(!includeCancelled){
+    all=all.filter(function(c){ return (c.getAttribute('data-st')||'')!=='已取消'; });
+  }
   if(mode==='tile') return all.filter(function(c){ return c.getAttribute('data-bu')==='tile'; });
   if(mode==='agent') return all.filter(function(c){ return c.getAttribute('data-bu')==='bath' && c.getAttribute('data-type')==='网点任务'; });
   return all.filter(function(c){ return c.getAttribute('data-bu')==='bath'; });
 }
 function mtMatch(card, mode){
   var st=card.getAttribute('data-st')||'';
-  if(mode==='全部待办') return st!=='已执行';
+  if(mode==='全部待办') return st!=='已完成' && st!=='审核中';
   return st===mode;
 }
 function mtSyncCounts(){
   var all=buTaskCards();
-  var pend=all.filter(function(c){ return (c.getAttribute('data-st')||'')!=='已执行'; }).length;
+  var pend=all.filter(function(c){ var s=c.getAttribute('data-st')||''; return s!=='已完成' && s!=='审核中'; }).length;
   var lbl=document.getElementById('mtPendLbl');
   if(lbl) lbl.textContent='待处理 '+pend;
   document.querySelectorAll('#mtChips .a-ch').forEach(function(b){
@@ -4860,8 +4968,8 @@ function tdoApprove(id){
   var card=document.querySelector('#tdoList .tdo[data-id="'+id+'"]');
   if(card){
     card.setAttribute('data-state','已办');
-    var tag=card.querySelector('.tag');
-    if(tag){ tag.className='tag green'; tag.innerHTML='<i></i>已通过'; }
+    var tag=card.querySelector('.tdo-h .tag, .tdo-h .ap-plain');
+    if(tag){ tag.className='ap-plain'; tag.textContent='已通过'; }
     var act=card.querySelector('.tdo-act');
     if(act) act.remove();
   }
@@ -4968,11 +5076,11 @@ var TL_GRANS=[
   ['custom','自定义','自由选择开始与结束日期']
 ];
 var TL_SORTS=[
-  ['status','任务状态','相同状态按截止时间排列（待完善优先）'],
+  ['status','任务状态','相同状态按截止时间排列（待更正优先）'],
   ['st','任务开始时间','按任务开始时间排列'],
-  ['du','任务截止时间','逾期/临近截止优先，再按截止时间排列']
+  ['du','任务截止时间','逾期优先，再按截止时间排列']
 ];
-var TL_ST_ORD={'待完善':0,'执行中':1,'待执行':2,'已执行':3};
+var TL_ST_ORD={'待更正':0,'执行中':1,'待执行':2,'审核中':3,'待开始':4,'已完成':5,'已取消':9};
 function tlFmtD(d){
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
@@ -5092,8 +5200,8 @@ function renderTlSortSheet(){
     return '<button class="tl-sopt'+(on?' on':'')+'" onclick="tlPickSortKey(\''+s[0]+'\')">'+
       '<span class="so-b"><b>'+s[1]+'</b><span>'+s[2]+'</span></span><span class="rad"></span></button>';
   }).join('');
-  var ascSub=TL_FILTER.tmpSortKey==='status'?'待完善 → 执行中 → 待执行':'从早到晚 / 临近优先';
-  var descSub=TL_FILTER.tmpSortKey==='status'?'已执行 → 待执行 → 待完善':'从晚到早 / 较远优先';
+  var ascSub=TL_FILTER.tmpSortKey==='status'?'待更正 → 执行中 → 待执行 → 审核中':'从早到晚 / 临近优先';
+  var descSub=TL_FILTER.tmpSortKey==='status'?'已完成 → 审核中 → 待执行 → 待更正':'从晚到早 / 较远优先';
   openOffSheet(
     '<div class="sh-h"><b>排序</b><button class="sh-x" onclick="closeOffSheet()">'+offSvg('close')+'</button></div>'+
     '<div class="sh-body">'+
@@ -5255,17 +5363,17 @@ var TB_TASK={
     {t:'店面陈列自检',o:'台州椒江店',st:'pd',when:'10-28 截止 · 缺整改说明',type:'门店任务(家装)',items:['陈列照片','整改说明'],done:1}
   ],
   '黄涛':[
-    {t:'门店陈列自检',o:'长沙浩博建材',st:'pd',when:'10-28 截止 · 已逾期 2 天',type:'门店任务(零售)',items:['陈列照片','整改说明'],done:1},
-    {t:'新品上样打卡',o:'东鹏卫浴 · 长沙体验店',st:'ov',when:'10-25 截止 · 未提交',type:'门店任务(零售)',items:['上样照片','位置复核'],done:0},
-    {t:'门店客流登记',o:'星沙店',st:'ok',when:'10-27 提交 · 按时完成',type:'门店任务(零售)',items:['客流数','现场照片'],done:2}
+    {t:'门店陈列自检',o:'长沙浩博建材',st:'pd',ov:'逾期中',when:'10-28 截止 · 补交期内',type:'门店任务(零售)',items:['陈列照片','整改说明'],done:1},
+    {t:'新品上样打卡',o:'东鹏卫浴 · 长沙体验店',st:'ns',ov:'已逾期',when:'10-25 截止 · 未补交关闭',type:'门店任务(零售)',items:['上样照片','位置复核'],done:0},
+    {t:'门店客流登记',o:'星沙店',st:'ok',ov:'未逾期',when:'10-27 提交 · 已通过',type:'门店任务(零售)',items:['客流数','现场照片'],done:2}
   ],
   '徐蕾':[
-    {t:'竞品价格采集',o:'金华婺城店',st:'ns',when:'今日 18:00 截止 · 未提交',type:'网点任务',items:['竞品价签','陈列照片'],done:0},
-    {t:'物料上刊',o:'义乌商贸城店',st:'run',when:'10-31 截止 · 进行中',type:'网点任务',items:['物料照片'],done:0},
-    {t:'门店客流登记',o:'丽水莲都店',st:'ok',when:'10-27 提交 · 按时完成',type:'门店任务(零售)',items:['客流数'],done:1}
+    {t:'竞品价格采集',o:'金华婺城店',st:'ns',ov:'逾期中',when:'昨日 18:00 截止 · 补交期内',type:'网点任务',items:['竞品价签','陈列照片'],done:0},
+    {t:'物料上刊',o:'义乌商贸城店',st:'rev',ov:'未逾期',when:'10-31 提交 · 审核流转中',type:'网点任务',items:['物料照片'],done:1},
+    {t:'门店客流登记',o:'丽水莲都店',st:'ok',ov:'未逾期',when:'10-27 提交 · 已通过',type:'门店任务(零售)',items:['客流数'],done:1}
   ]
 };
-var TB_ST={ok:['green','已执行'],run:['blue','执行中'],pd:['orange','待完善'],ns:['gray','未执行'],ov:['red','逾期']};
+var TB_ST={ok:['green','已完成'],rev:['indigo','审核中'],run:['blue','执行中'],pd:['orange','待更正'],ns:['gray','待执行'],wt:['gray','待开始']};
 var TB_F={time:'本周',scope:'全部成员',type:'全部类型',item:'全部任务项',name:'',open:''};
 var TB_OPEN={'浙南片区':true,'浙北片区':false};
 var TB_REM={}, TB_CUR='', TB_RK='', TB_RKIND='', TB_RN=0;
@@ -5380,12 +5488,13 @@ function tbRender(){
 
 /* ---------- 个人下钻 ---------- */
 function tbTaskCard(name,t){
-  var st=TB_ST[t.st];
+  var st=TB_ST[t.st]||['gray','待执行'];
+  var ovHtml=(t.ov==='逾期中')?'<span class="tk-ov ing">逾期中</span>':(t.ov==='已逾期'?'<span class="tk-ov over">已逾期</span>':'');
   var chips=t.items.map(function(n,i){
     return '<span class="tki'+(i<t.done?' on':'')+'"><i><svg class="ic"><use href="#i-check"/></svg></i><span>'+n+'</span></span>';
   }).join('');
   return '<div class="card tk">'+
-    '<div class="tk-h"><span class="tk-n">'+t.t+'</span><span class="tag '+st[0]+'"><i></i>'+st[1]+'</span></div>'+
+    '<div class="tk-h"><span class="tk-n">'+t.t+'</span>'+ovHtml+'<span class="tag '+st[0]+'"><i></i>'+st[1]+'</span></div>'+
     '<div class="tk-f">'+
       '<div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">'+t.o+'</span></div>'+
       '<div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">'+name+'</span></div>'+
@@ -5410,10 +5519,10 @@ function tbOpenPerson(name){
       '<span class="tb-rank">完成 '+v+'%</span>'+
       (p.ov?'<span class="tb-rank rd">逾期 '+p.ov+'</span>':'')+'</div>'+
     '<div class="tb-dstat">'+
-      '<div class="gr"><b>'+p.done+'</b><em>已执行</em></div>'+
+      '<div class="gr"><b>'+p.done+'</b><em>已完成</em></div>'+
       '<div class="bl"><b>'+p.run+'</b><em>执行中</em></div>'+
-      '<div class="wn"><b>'+p.pd+'</b><em>待完善</em></div>'+
-      '<div class="gy"><b>'+ns+'</b><em>未执行</em></div>'+
+      '<div class="wn"><b>'+p.pd+'</b><em>待更正</em></div>'+
+      '<div class="gy"><b>'+ns+'</b><em>待执行</em></div>'+
     '</div>'+
     '<div class="sec"><h3>任务明细</h3><span>完成 '+p.done+' / '+p.tot+'</span></div>'+
     (TB_TASK[name]||[]).map(function(t){ return tbTaskCard(name,t); }).join('');
@@ -5718,11 +5827,15 @@ function parseCardTask(card){
   var time=rows[2]?rows[2].textContent.trim():'11-24 09:00 至 11-29 18:00';
   var type=card.getAttribute('data-type')||'门店任务(零售)';
   var st=card.getAttribute('data-st')||'执行中';
+  var ov=card.getAttribute('data-ov')||'未逾期';
+  var ap=card.getAttribute('data-ap')||'无需审批（免审批）';
+  var submitted=(st==='审核中' || st==='已完成');
+  var blocked=(st==='待开始' || (ov==='已逾期' && !submitted));
   var isEnp=type.indexOf('赋能')>=0;
   var chipEls=[].slice.call(card.querySelectorAll('.tk-chips .tki'));
   var items=chipEls.map(function(ch, idx){
     var raw=ch.querySelector('span')?ch.querySelector('span').textContent.trim():('任务项 '+(idx+1));
-    var clean=raw.replace(/\s*·\s*待完善$/,'');
+    var clean=raw.replace(/\s*·\s*(待更正|待完善)$/,'');
     var isDone=ch.classList.contains('on');
     var isRej=ch.classList.contains('rej');
     var isSamp=clean.indexOf('上样')>=0;
@@ -5733,14 +5846,14 @@ function parseCardTask(card){
       req:true,
       sampling:isSamp,
       multi:isMulti,
-      status:isRej?'待完善':(isDone?(st==='已执行'?'已提交':'已填好'):'待执行'),
-      sum:isRej?'退回：照片不清晰，请重拍后重新保存':(isDone?(st==='已执行'?'已提交 · 待审批':'已填好 · 点击可继续修改完善'):(isSamp?'按分组完成产品上样拍照保存':(isMulti?'自行选店执行 · 按门店签到并保存材料':'填写现场执行信息并上传水印照片')))
+      status:isRej?'待更正':(isDone?(submitted?'已提交':'已填好'):'待执行'),
+      sum:isRej?'驳回：照片不清晰，请重拍后重新保存':(isDone?(st==='已完成'?'已提交 · 已完成':(st==='审核中'?'已提交 · 审核中':'已填好 · 点击可继续修改')):(isSamp?'按分组完成产品上样拍照保存':(isMulti?'自行选店执行 · 按门店签到并保存材料':'填写现场执行信息并上传水印照片')))
     };
   });
   if(!items.length){
     items=[{id:1,name:'上样打卡',req:true,sampling:true,multi:false,status:'待执行',sum:'按分组完成产品上样拍照保存'}];
   }
-  return {id:title+'|'+obj, title:title, obj:obj, time:time, type:type, status:st, submitted:(st==='已执行'), multi:isEnp, items:items};
+  return {id:title+'|'+obj, title:title, obj:obj, time:time, type:type, status:st, ov:ov, ap:ap, submitted:submitted, blocked:blocked, multi:isEnp, items:items};
 }
 function openOffTask(cardEl){
   if(cardEl && cardEl.getAttribute('data-type')==='巡店任务'){
@@ -5754,10 +5867,15 @@ function openOffTask(cardEl){
     OFF_ENP_STORES[OFF_CUR_TASK.id]=OFF_ENP_STORES['default'].map(function(x){ return Object.assign({},x); });
   }
   document.getElementById('dtTitle').textContent=OFF_CUR_TASK.title;
+  var stRow=document.getElementById('dtStatusRow');
+  if(stRow){
+    var ovHtml=(OFF_CUR_TASK.ov==='逾期中')?'<span class="tk-ov ing">逾期中</span>':(OFF_CUR_TASK.ov==='已逾期'?'<span class="tk-ov over">已逾期</span>':'');
+    stRow.innerHTML='<span class="tag '+tkStCls(OFF_CUR_TASK.status)+'"><i></i>'+OFF_CUR_TASK.status+'</span>'+ovHtml+'<span class="ap-plain" style="margin-left:auto">审批状态：'+OFF_CUR_TASK.ap+'</span>';
+  }
   document.getElementById('dtObj').innerHTML=offSvg(OFF_CUR_TASK.multi?'user':'store')+'<span>'+OFF_CUR_TASK.obj+'</span>';
   document.getElementById('dtTime').innerHTML=offSvg('clock')+'<span>'+OFF_CUR_TASK.time+'</span>';
   document.getElementById('dtItemSum').textContent=OFF_ITEMS.length+' 项 · '+OFF_ITEMS.filter(function(i){return i.req;}).length+' 项必填';
-  document.getElementById('dtSign').style.display=OFF_CUR_TASK.multi?'none':'flex';
+  document.getElementById('dtSign').style.display=(OFF_CUR_TASK.multi||OFF_CUR_TASK.submitted||OFF_CUR_TASK.blocked)?'none':'flex';
   renderOffItems();
   renderOffSign();
   offPush('taskdetail');
@@ -5767,29 +5885,43 @@ function renderTaskDetailBar(){
   var prog=document.getElementById('dtProg'), bar=document.getElementById('dtActbar');
   var total=OFF_ITEMS.length, ready=OFF_ITEMS.filter(isItemReady).length;
   var reqLeft=OFF_ITEMS.filter(function(i){return i.req && !isItemReady(i);}).length;
+  var st=(OFF_CUR_TASK && OFF_CUR_TASK.status)||'执行中';
+  var ov=(OFF_CUR_TASK && OFF_CUR_TASK.ov)||'未逾期';
   var isSub=!!(OFF_CUR_TASK && OFF_CUR_TASK.submitted);
+  var notStarted=(st==='待开始');
+  var overClosed=(ov==='已逾期' && !isSub);
   var allReady=(total>0 && reqLeft===0);
   var pct=total?Math.round(ready/total*100):0;
   if(prog){
     prog.classList.toggle('done', isSub || allReady);
+    var headTx=isSub?(st==='已完成'?'本任务已完成':'本任务审核中'):(notStarted?'任务未开始（待开始）':(overClosed?'任务已逾期 · 禁止提交':(allReady?'全部必做项已填好':'填报进度 '+ready+' / '+total+' 项')));
+    var tipTx=isSub?(st==='已完成'?'全部必做项已提交且流程已完成（只读查看态）':'必做项已提交，当前处于审核/审批流转中（只读查看态）'):(notStarted?'已到达下发时间，但未到达任务开始时间，暂不可填报':(overClosed?'已超过截止时间且未开启延期补交，当前禁止填报与提交':(ov==='逾期中'?'已过截止时间，当前处于补交期内，可继续填报并补交':(allReady?'各任务项仍可点击修改，确认无误后点击底部「提交任务」':'各任务项保存后可随时修改，全部填好后再统一提交'))));
     prog.innerHTML=
-      '<div class="dh-prog-h"><b>'+(isSub?'本任务已提交审批':(allReady?'全部任务项已填好':'填报进度 '+ready+' / '+total+' 项'))+'</b><span>'+pct+'%</span></div>'+
+      '<div class="dh-prog-h"><b>'+headTx+'</b><span>'+pct+'%</span></div>'+
       '<div class="dh-prog-bar"><i style="width:'+pct+'%"></i></div>'+
-      '<div class="dh-prog-tip">'+(isSub?'已提交至审批节点，当前为只读查看态':(allReady?'各任务项仍可点击修改完善，确认无误后点击底部「提交任务」':'各任务项保存后可随时修改完善，全部填好后再统一提交任务'))+'</div>';
+      '<div class="dh-prog-tip">'+tipTx+'</div>';
   }
   if(!bar) return;
-  if(isSub){
+  if(st==='已完成'){
+    bar.innerHTML='<button class="btn btn-primary wide" onclick="offPop()">返回列表</button>';
+  } else if(st==='审核中'){
     bar.innerHTML='<button class="btn btn-ghost" onclick="offPop()">返回列表</button>'+
       '<button class="btn btn-primary wide" onclick="openTodoFromOff()">查看审批进度</button>';
+  } else if(notStarted){
+    bar.innerHTML='<button class="btn btn-primary wide" disabled>未到开始时间</button>';
+  } else if(overClosed){
+    bar.innerHTML='<button class="btn btn-primary wide" disabled>已逾期 · 不可提交</button>';
   } else {
-    var txt=allReady?'提交任务':'提交任务（已填好 '+ready+'/'+total+'）';
+    var prefix=(ov==='逾期中')?'补交并提交':'提交任务';
+    var txt=allReady?prefix:(prefix+'（已填好 '+ready+'/'+total+'）');
     bar.innerHTML='<button class="btn btn-primary wide" onclick="submitWholeTask()">'+txt+'</button>';
   }
 }
 function renderOffItems(){
   var box=document.getElementById('itemList'); if(!box) return;
+  var curSt=(OFF_CUR_TASK && OFF_CUR_TASK.status)||'';
   box.innerHTML=OFF_ITEMS.map(function(it){
-    var dn=isItemReady(it), sub=(it.status==='已提交'), rj=(it.status==='待完善'), dr=(it.status==='已暂存'||it.status==='进行中');
+    var dn=isItemReady(it), sub=(it.status==='已提交'), rj=(it.status==='待更正'), dr=(it.status==='已暂存'||it.status==='进行中');
     var sumTxt=it.sum;
     if(it.multi && OFF_CUR_TASK && OFF_ENP_STORES[OFF_CUR_TASK.id]){
       var dnCnt=OFF_ENP_STORES[OFF_CUR_TASK.id].filter(function(s){return s.st==='已填好'||s.st==='已提交';}).length;
@@ -5797,8 +5929,8 @@ function renderOffItems(){
     }
     return '<button class="it'+(dn?' done':(dr?' draft':''))+'" onclick="openOffItem('+it.id+')">'+
       '<span class="ck">'+(dn?offSvg('check'):'')+'</span>'+
-      '<span class="ib"><span class="in">'+it.name+(it.req?'<em class="req">必填</em>':'')+(rj?'<em class="req" style="background:#FFF4E5;color:var(--warn)">退回</em>':'')+(dr?'<em class="req dr">已暂存</em>':'')+'</span>'+
-      '<span class="is">'+(sub?'已提交 · 待审批':sumTxt)+'</span></span>'+
+      '<span class="ib"><span class="in">'+it.name+(it.req?'<em class="req">必填</em>':'')+(rj?'<em class="req" style="background:#FFF4E5;color:var(--warn)">驳回</em>':'')+(dr?'<em class="req dr">已暂存</em>':'')+'</span>'+
+      '<span class="is">'+(sub?(curSt==='已完成'?'已提交 · 已完成':'已提交 · 审核中'):sumTxt)+'</span></span>'+
       '<span class="st" style="'+(rj?'color:var(--warn)':'')+'">'+it.status+'</span>'+
       '<span class="chev">'+offSvg('chev-r')+'</span></button>';
   }).join('');
@@ -5810,29 +5942,43 @@ function syncTaskCardDom(){
   var doneCnt=0, hasRej=false;
   OFF_ITEMS.forEach(function(it, idx){
     if(isItemReady(it)) doneCnt++;
-    if(it.status==='待完善') hasRej=true;
+    if(it.status==='待更正') hasRej=true;
     var ch=chips[idx];
     if(ch){
       ch.classList.toggle('on', isItemReady(it));
-      ch.classList.toggle('rej', it.status==='待完善');
+      ch.classList.toggle('rej', it.status==='待更正');
       var sp=ch.querySelector('span');
-      if(sp) sp.textContent=it.status==='待完善'?(it.name+' · 待完善'):it.name;
+      if(sp) sp.textContent=it.status==='待更正'?(it.name+' · 待更正'):it.name;
     }
   });
   var emB=OFF_CUR_CARD.querySelector('.tk-ih em b');
   if(emB) emB.textContent=doneCnt;
   var isSub=!!(OFF_CUR_TASK && OFF_CUR_TASK.submitted);
-  var newSt=isSub?'已执行':(hasRej?'待完善':(doneCnt>0?'执行中':'待执行'));
+  var ap=(OFF_CUR_TASK && OFF_CUR_TASK.ap)||'无需审批（免审批）';
+  var newSt=isSub?(ap==='无需审批（免审批）'?'已完成':'审核中'):(hasRej?'待更正':(doneCnt>0?'执行中':'待执行'));
   OFF_CUR_CARD.setAttribute('data-st', newSt);
+  if(isSub){
+    OFF_CUR_CARD.setAttribute('data-ov','未逾期');
+    var ovEl=OFF_CUR_CARD.querySelector('.tk-ov');
+    if(ovEl) ovEl.remove();
+  }
+  OFF_CUR_CARD.setAttribute('data-ap', ap);
+  var apEl=OFF_CUR_CARD.querySelector('.tk-row .ap-plain');
+  if(apEl) apEl.textContent=ap;
   var tg=OFF_CUR_CARD.querySelector('.tk-h .tag');
   if(tg){
-    var cls=newSt==='已执行'?'green':(newSt==='执行中'?'blue':(newSt==='待完善'?'orange':'gray'));
-    tg.className='tag '+cls;
+    tg.className='tag '+tkStCls(newSt);
     tg.innerHTML='<i></i>'+newSt;
   }
   if(!hasRej){
     var rjBar=OFF_CUR_CARD.querySelector('.tk-rej');
     if(rjBar) rjBar.remove();
+  }
+  var stRow=document.getElementById('dtStatusRow');
+  if(stRow && OFF_CUR_TASK){
+    var ov=OFF_CUR_CARD.getAttribute('data-ov')||'未逾期';
+    var ovHtml=(ov==='逾期中')?'<span class="tk-ov ing">逾期中</span>':(ov==='已逾期'?'<span class="tk-ov over">已逾期</span>':'');
+    stRow.innerHTML='<span class="tag '+tkStCls(newSt)+'"><i></i>'+newSt+'</span>'+ovHtml+'<span class="ap-plain" style="margin-left:auto">审批状态：'+ap+'</span>';
   }
   mtSyncCounts();
   var activeChip=document.querySelector('#mtChips .a-ch.on');
@@ -5890,12 +6036,20 @@ function openOffItem(id){
   if(!it) return;
   OFF_CUR_ITEM=it;
   if(it.multi){ openEnp(); return; }
-  if(it.sampling){ openSampling(); return; }
   if(it.status==='已提交'){
     document.getElementById('ivTitle').textContent=it.name;
+    var curSt=(OFF_CUR_TASK && OFF_CUR_TASK.status)||'审核中';
+    var ivEx=document.getElementById('ivExecSt'), ivAp=document.getElementById('ivApprSt');
+    if(ivEx){ ivEx.className='tag '+tkStCls(curSt); ivEx.innerHTML='<i></i>'+curSt; }
+    if(ivAp){ ivAp.textContent=(OFF_CUR_TASK && OFF_CUR_TASK.ap)||'审核中'; }
     offPush('itemview');
     return;
   }
+  if(OFF_CUR_TASK && OFF_CUR_TASK.blocked){
+    toast(OFF_CUR_TASK.status==='待开始'?'未到达任务开始时间，暂不可填报':'任务已逾期且未开启补交，不可填报');
+    return;
+  }
+  if(it.sampling){ openSampling(); return; }
   document.getElementById('formTitle').textContent=it.name;
   var ln=document.getElementById('lfName'), fin=document.getElementById('formStoreIn');
   if(OFF_CUR_TASK){
@@ -5939,20 +6093,29 @@ function submitWholeTask(){
   );
 }
 function confirmSubmitWholeTask(){
-  if(OFF_CUR_TASK) OFF_CUR_TASK.submitted=true;
-  OFF_ITEMS.forEach(function(it){ it.status='已提交'; it.sum='已提交 · 待审批'; });
+  var ap=(OFF_CUR_TASK && OFF_CUR_TASK.ap)||'无需审批（免审批）';
+  var isExempt=(ap==='无需审批（免审批）');
+  var finalSt=isExempt?'已完成':'审核中';
+  var finalAp=isExempt?'无需审批（免审批）':'审核中';
+  if(OFF_CUR_TASK){
+    OFF_CUR_TASK.submitted=true;
+    OFF_CUR_TASK.status=finalSt;
+    OFF_CUR_TASK.ov='未逾期';
+    OFF_CUR_TASK.ap=finalAp;
+  }
+  OFF_ITEMS.forEach(function(it){ it.status='已提交'; it.sum=isExempt?'已提交 · 已完成':'已提交 · 审核中'; });
   renderOffItems();
   syncTaskCardDom();
   var rh=document.getElementById('resHead'), rs=document.getElementById('resSub');
   var ri=document.getElementById('resItem'), rt=document.getElementById('resTask'), rp=document.getElementById('resProg'), rb=document.getElementById('resBtns');
-  if(rh) rh.textContent='本任务已提交';
-  if(rs) rs.textContent='全部任务项已统一提交至审批节点';
+  if(rh) rh.textContent=isExempt?'本任务已完成':'本任务已提交';
+  if(rs) rs.textContent=isExempt?'免审批任务，全部任务项提交后已自动完成':'全部必做项已提交，已进入审核流转中';
   if(ri) ri.textContent='共 '+OFF_ITEMS.length+' 项任务项';
   if(rt) rt.textContent=OFF_CUR_TASK?OFF_CUR_TASK.title:'';
-  if(rp) rp.textContent='已全部提交审批';
+  if(rp) rp.textContent=finalSt+'（审批状态：'+finalAp+'）';
   if(rb){
     rb.innerHTML='<button class="btn btn-primary" onclick="offPop();offPop()">返回任务列表</button>'+
-      '<button class="btn btn-ghost" onclick="openTodoFromOff()">查看审批进度</button>';
+      (isExempt?'':'<button class="btn btn-ghost" onclick="openTodoFromOff()">查看审批进度</button>');
   }
   offPush('result');
 }
@@ -6129,7 +6292,13 @@ function openEnpForm(i){
   document.getElementById('enfName').textContent=s.n;
   document.getElementById('enfCode').textContent=s.c;
   document.getElementById('enfMeta').style.display=ro?'block':'none';
-  if(ro) document.getElementById('enfTime').textContent=s.fullT||('2026-'+s.t);
+  if(ro){
+    document.getElementById('enfTime').textContent=s.fullT||('2026-'+s.t);
+    var curSt=(OFF_CUR_TASK && OFF_CUR_TASK.status)||'已完成';
+    var eEx=document.getElementById('enfExecSt'), eAp=document.getElementById('enfApprSt');
+    if(eEx){ eEx.className='tag '+tkStCls(curSt); eEx.innerHTML='<i></i>'+curSt; }
+    if(eAp){ eAp.textContent=(OFF_CUR_TASK && OFF_CUR_TASK.ap)||'已通过'; }
+  }
   document.getElementById('enfSign').style.display=needSign?'flex':'none';
   var body=document.getElementById('enfBody');
   body.classList.toggle('off', needSign);
@@ -7926,9 +8095,9 @@ function renderModDetailView(){
         '<div class="ml-kvs"><div class="ml-kv"><span>执行时间</span><b>11-24 09:00 至 11-29 18:00</b></div><div class="ml-kv"><span>完成进度</span><b>已完成 1 / 3 项</b></div></div>'+
         '<div class="ml-ft"><span>关联至当前对象</span><span class="go">进入任务<svg class="ic"><use href="#i-chev"/></svg></span></div>'+
       '</button>'+
-      '<button class="ml-card" onclick="openTaskList(\''+taskType+'\',\'已执行\')">'+
-        '<div class="ml-ch"><div class="ml-ct"><b>'+(key==='outlet'?'10 月网点上样验收':'卫浴物料上刊复核')+'</b><span>'+taskType+' · 执行人 林文凯</span></div><span class="tag green"><i></i>已执行</span></div>'+
-        '<div class="ml-kvs"><div class="ml-kv"><span>执行时间</span><b>10-20 09:00 至 10-25 18:00</b></div><div class="ml-kv"><span>完成进度</span><b>2 / 2 项已验收</b></div></div>'+
+      '<button class="ml-card" onclick="openTaskList(\''+taskType+'\',\'已完成\')">'+
+        '<div class="ml-ch"><div class="ml-ct"><b>'+(key==='outlet'?'10 月网点上样验收':'卫浴物料上刊复核')+'</b><span>'+taskType+' · 执行人 林文凯</span></div><span class="tag green"><i></i>已完成</span></div>'+
+        '<div class="ml-kvs"><div class="ml-kv"><span>执行时间</span><b>10-20 09:00 至 10-25 18:00</b></div><div class="ml-kv"><span>审批状态</span><b class="ap-plain">已通过</b></div></div>'+
         '<div class="ml-ft"><span>历史已完成</span><span class="go">查看记录<svg class="ic"><use href="#i-chev"/></svg></span></div>'+
       '</button></div>';
   } else if(MD_CUR_TAB==='商圈竞品'){
@@ -9264,9 +9433,15 @@ function mfSubmit(andNew){
       if(pn) pn.textContent='零售自主巡店 · '+shortPt;
       var pv=MF_PATROL_CARD.querySelectorAll('.tk-row .tk-v');
       if(pv[0]) pv[0].textContent=pst.name;
-      MF_PATROL_CARD.setAttribute('data-st','已执行');
+      MF_PATROL_CARD.setAttribute('data-st','已完成');
+      MF_PATROL_CARD.setAttribute('data-ov','未逾期');
+      MF_PATROL_CARD.setAttribute('data-ap','无需审批（免审批）');
+      var pov=MF_PATROL_CARD.querySelector('.tk-ov');
+      if(pov) pov.remove();
+      var pap=MF_PATROL_CARD.querySelector('.tk-row .ap-plain');
+      if(pap) pap.textContent='无需审批（免审批）';
       var ptg=MF_PATROL_CARD.querySelector('.tk-h .tag');
-      if(ptg){ ptg.className='tag green'; ptg.innerHTML='<i></i>已执行'; }
+      if(ptg){ ptg.className='tag green'; ptg.innerHTML='<i></i>已完成'; }
       var peb=MF_PATROL_CARD.querySelector('.tk-ih em b');
       if(peb) peb.textContent='1';
       var pch=MF_PATROL_CARD.querySelector('.tk-chips .tki');
@@ -9277,16 +9452,19 @@ function mfSubmit(andNew){
         var pcard=document.createElement('div');
         pcard.className='card tk';
         pcard.setAttribute('data-bu','tile');
-        pcard.setAttribute('data-st','已执行');
+        pcard.setAttribute('data-st','已完成');
+        pcard.setAttribute('data-ov','未逾期');
+        pcard.setAttribute('data-ap','无需审批（免审批）');
         pcard.setAttribute('data-type','巡店任务');
         pcard.setAttribute('data-items','巡店');
         pcard.style.cursor='pointer';
         pcard.innerHTML=
-          '<div class="tk-h"><span class="tk-n">零售自主巡店 · '+shortPt+'</span><span class="tag green"><i></i>已执行</span></div>'+
+          '<div class="tk-h"><span class="tk-n">零售自主巡店 · '+shortPt+'</span><span class="tag green"><i></i>已完成</span></div>'+
           '<div class="tk-f">'+
             '<div class="tk-row"><span class="tk-k">任务对象</span><span class="tk-v">'+pst.name+'</span></div>'+
             '<div class="tk-row"><span class="tk-k">执行人</span><span class="tk-v">林文凯</span></div>'+
             '<div class="tk-row"><span class="tk-k">执行时间</span><span class="tk-v">12-04 09:00 至 12-04 18:00</span></div>'+
+            '<div class="tk-row"><span class="tk-k">审批状态</span><span class="tk-v ap-plain">无需审批（免审批）</span></div>'+
           '</div>'+
           '<div class="tk-its">'+
             '<div class="tk-ih"><b>任务项</b><em><b>1</b><span>/1</span></em></div>'+
@@ -9423,12 +9601,12 @@ function attEntryTip(name){
 /* ---------- 任务页 · 本周任务进度看板（方案 A） ---------- */
 var TK_PERIOD='本周';
 var TK_PERIOD_DATA={
-  '本月':{fix:2, run:5, todo:6, done:15},
-  '本季':{fix:3, run:8, todo:9, done:42}
+  '本月':{fix:2, run:5, todo:6, rev:4, done:15},
+  '本季':{fix:3, run:8, todo:9, rev:7, done:42}
 };
 var TK_AGENT_PERIOD_DATA={
-  '本月':{fix:0, run:2, todo:3, done:7},
-  '本季':{fix:1, run:3, todo:4, done:18}
+  '本月':{fix:0, run:2, todo:3, rev:1, done:7},
+  '本季':{fix:1, run:3, todo:4, rev:2, done:18}
 };
 function openSfaListByStatus(st){
   if(typeof BU_MODE!=='undefined' && BU_MODE==='agent'){
@@ -9440,24 +9618,27 @@ function openSfaListByStatus(st){
 function renderTkProg(){
   var isTile=(typeof BU_MODE==='undefined' || BU_MODE==='tile');
   var isAgent=(typeof BU_MODE!=='undefined' && BU_MODE==='agent');
-  var fix=0, run=0, todo=0, done=0;
+  var fix=0, run=0, todo=0, rev=0, done=0, wait=0;
   var cards=buTaskCards();
   if(TK_PERIOD==='本周'){
     cards.forEach(function(c){
       var st=c.getAttribute('data-st')||'';
-      if(st==='待完善') fix++;
+      if(st==='待更正') fix++;
       else if(st==='执行中') run++;
       else if(st==='待执行') todo++;
-      else if(st==='已执行') done++;
+      else if(st==='审核中') rev++;
+      else if(st==='已完成') done++;
+      else if(st==='待开始') wait++;
     });
   } else {
     var src=isAgent?TK_AGENT_PERIOD_DATA:TK_PERIOD_DATA;
     var p=src[TK_PERIOD];
-    fix=p.fix; run=p.run; todo=p.todo; done=p.done;
+    fix=p.fix; run=p.run; todo=p.todo; rev=p.rev||0; done=p.done;
   }
-  var tot=fix+run+todo+done;
-  var pend=fix+run+todo;
-  var runPct=tot?((tot-todo)/tot*100).toFixed(1):'0.0';
+  var tot=fix+run+todo+rev+done+wait;
+  var pend=fix+run+todo+wait;
+  var started=fix+run+rev+done;
+  var runPct=tot?(started/tot*100).toFixed(1):'0.0';
   var donePct=tot?(done/tot*100).toFixed(1):'0.0';
   var t=document.getElementById('tkProgTitle'), m=document.getElementById('tkProgMeta');
   if(t) t.textContent=TK_PERIOD+'任务进度';
@@ -9468,16 +9649,18 @@ function renderTkProg(){
   var dp=document.getElementById('tkDonePct'), db=document.getElementById('tkDoneBar');
   if(dp) dp.textContent=donePct+'%';
   if(db) db.style.width=donePct+'%';
-  var e1=document.getElementById('tkNumFix'), e2=document.getElementById('tkNumRun'), e3=document.getElementById('tkNumTodo'), e4=document.getElementById('tkNumDone');
+  var e1=document.getElementById('tkNumFix'), e2=document.getElementById('tkNumRun'), e3=document.getElementById('tkNumTodo'), e4=document.getElementById('tkNumDone'), e5=document.getElementById('tkNumRev');
   if(e1) e1.textContent=fix;
   if(e2) e2.textContent=run;
   if(e3) e3.textContent=todo;
   if(e4) e4.textContent=done;
+  if(e5) e5.textContent=rev;
   var ep=document.getElementById('sfaExecPend');
   if(ep) ep.textContent='未完成 '+pend;
   var ts=0, tp=0;
   document.querySelectorAll('#tlCards .card.tk[data-bu="tile"]').forEach(function(c){
-    if((c.getAttribute('data-st')||'')==='已执行') return;
+    var st=c.getAttribute('data-st')||'';
+    if(st==='已完成' || st==='审核中' || st==='已取消') return;
     var dt=c.getAttribute('data-type')||'';
     if(dt==='门店任务') ts++;
     else if(dt==='巡店任务') tp++;
@@ -9488,7 +9671,8 @@ function renderTkProg(){
   if(tpp) tpp.textContent='待办 '+tp;
   var wd=0;
   document.querySelectorAll('#tlCards .card.tk[data-bu="bath"]').forEach(function(c){
-    if((c.getAttribute('data-type')||'')==='网点任务' && (c.getAttribute('data-st')||'')!=='已执行') wd++;
+    var st=c.getAttribute('data-st')||'';
+    if((c.getAttribute('data-type')||'')==='网点任务' && st!=='已完成' && st!=='审核中' && st!=='已取消') wd++;
   });
   var wb=document.getElementById('sfaWdPend');
   if(wb) wb.textContent='待办 '+wd;
@@ -9502,7 +9686,8 @@ function renderTkProg(){
 }
 function renderAgentTaskRows(){
   var box=document.getElementById('agTaskRows'); if(!box) return;
-  var list=[].slice.call(document.querySelectorAll('#tlCards .card.tk[data-type="网点任务"]'));
+  var list=[].slice.call(document.querySelectorAll('#tlCards .card.tk[data-type="网点任务"]'))
+    .filter(function(c){ return (c.getAttribute('data-st')||'')!=='已取消'; });
   list.sort(function(a,b){
     var oa=MT_ORD[a.getAttribute('data-st')||'']!=null?MT_ORD[a.getAttribute('data-st')||'']:9;
     var ob=MT_ORD[b.getAttribute('data-st')||'']!=null?MT_ORD[b.getAttribute('data-st')||'']:9;
@@ -9515,8 +9700,8 @@ function renderAgentTaskRows(){
     var obj=rows[0]?rows[0].textContent.trim():'';
     var tm=rows[2]?rows[2].textContent.trim():'';
     var st=c.getAttribute('data-st')||'待执行';
-    var dotCls=st==='已执行'?'done':(st==='待完善'?'fix':(st==='待执行'?'todo':''));
-    var btnTxt=st==='已执行'?'查看':(st==='执行中'?'继续做':'去执行');
+    var dotCls=st==='已完成'?'done':(st==='待更正'?'fix':((st==='待执行'||st==='待开始')?'todo':''));
+    var btnTxt=(st==='已完成'||st==='审核中'||st==='待开始')?'查看':(st==='待更正'?'去更正':(st==='执行中'?'继续做':'去执行'));
     var btn=document.createElement('button');
     btn.className='ag-row';
     btn.innerHTML='<span class="ag-dot '+dotCls+'"></span>'+
@@ -9656,7 +9841,7 @@ function setBuMode(bu){
   if(typeof sfaSyncTaskFold==='function') sfaSyncTaskFold();
   var bSub=document.getElementById('bathSubTxt'), bTx=document.getElementById('bathTodoTxt'), bCnt=document.getElementById('bathTodoCnt');
   if(bSub) bSub.textContent=isAgent?'卫浴经销商客代 · 11/10 周二':'卫浴业务部 · 11/10 周二';
-  if(bTx) bTx.textContent=isAgent?'网点陈列标准复核进行中 · 11 月竞品价格采集待执行':'新品培训签到表待完善 · 门店陈列自检今日截止';
+  if(bTx) bTx.textContent=isAgent?'网点陈列标准复核进行中 · 11 月竞品价格采集待执行':'新品培训签到表待更正 · 门店陈列自检逾期中';
   if(bCnt) bCnt.textContent=isAgent?'2':'4';
   mtSyncCounts();
   var activeChip=document.querySelector('#mtChips .a-ch.on');
@@ -9709,10 +9894,12 @@ function hmTodoRowHtml(item){
   var metaHtml=(item.rows||[]).map(function(r){
     return '<div class="hm2-fw-kv"><span>'+r.k+'</span><b'+(r.em?' class="em"':'')+'>'+r.v+'</b></div>';
   }).join('');
+  var ovHtml=(item.ov==='逾期中')?'<span class="tk-ov ing">逾期中</span>':(item.ov==='已逾期'?'<span class="tk-ov over">已逾期</span>':'');
+  var rightStatus=isAp?'<span class="hm2-fw-aptxt">'+item.st+'</span>':('<span class="hm2-fw-tags">'+ovHtml+'<span class="hm2-fw-tag '+item.stCls+'">'+item.st+'</span></span>');
   return '<button class="hm2-fw-item" onclick="'+item.act+'">'+
     '<div class="hm2-fw-top">'+
       '<span class="hm2-fw-ttl">'+item.title+'</span>'+
-      '<span class="hm2-fw-tag '+item.stCls+'">'+item.st+'</span>'+
+      rightStatus+
     '</div>'+
     '<div class="hm2-fw-meta">'+metaHtml+'</div>'+
     '<div class="hm2-fw-foot">'+
@@ -9735,27 +9922,31 @@ function hmRenderTodos(){
     {
       kind:'task',
       title:'湘江新区 · 新品培训',
-      st:'退回待完善',
+      st:'待更正',
       stCls:'orange',
+      ov:'逾期中',
       rows:[
         {k:'任务类型', v:'赋能任务 · 湘江新区店'},
-        {k:'退回原因', v:'签到表缺少门店负责人签字，需补充后重提'}
+        {k:'退回原因', v:'签到表缺少门店负责人签字，需更正后重提'},
+        {k:'审批状态', v:'已驳回'}
       ],
-      time:'截止 11-28 18:00',
-      urgent:false,
-      btn:'去完善',
-      act:"hmOpenTaskDirect('待完善')"
+      time:'截止 11-28 18:00 · 可补交',
+      urgent:true,
+      btn:'去更正',
+      act:"hmOpenTaskDirect('待更正')"
     },
     {
       kind:'task',
       title:'门店陈列自检 · 长沙体验店',
-      st:'执行中 1/3',
-      stCls:'red',
+      st:'执行中',
+      stCls:'blue',
+      ov:'逾期中',
       rows:[
         {k:'执行门店', v:'东鹏卫浴 · 长沙体验店'},
-        {k:'剩余项', v:'陈列照片上传、门店客流登记'}
+        {k:'剩余项', v:'陈列照片上传、门店客流登记（1/3）'},
+        {k:'审批状态', v:'无需审批（免审批）'}
       ],
-      time:'今日 18:00 截止',
+      time:'补交截止 12-02 18:00',
       urgent:true,
       btn:'去执行',
       act:"hmOpenTaskDirect('执行中')"
@@ -9764,28 +9955,32 @@ function hmRenderTodos(){
     {
       kind:'task',
       title:'东鹏瓷砖 · 红星美凯龙店新品上样',
-      st:'退回待完善',
+      st:'待更正',
       stCls:'orange',
+      ov:'逾期中',
       rows:[
         {k:'执行门店', v:'东鹏瓷砖 · 红星美凯龙店'},
-        {k:'退回原因', v:'上样产品细节照不够清晰，需重拍'}
+        {k:'退回原因', v:'上样产品细节照不够清晰，需重拍更正'},
+        {k:'审批状态', v:'已驳回'}
       ],
-      time:'截止 11-28 18:00',
-      urgent:false,
-      btn:'去完善',
-      act:"hmOpenTaskDirect('待完善')"
+      time:'截止 11-28 18:00 · 可补交',
+      urgent:true,
+      btn:'去更正',
+      act:"hmOpenTaskDirect('待更正')"
     },
     {
       kind:'task',
       title:'11 月核心门店巡检与活动核查',
-      st:'执行中 2/4',
-      stCls:'red',
+      st:'执行中',
+      stCls:'blue',
+      ov:'未逾期',
       rows:[
         {k:'执行门店', v:'东鹏瓷砖 · 星沙旗舰店'},
-        {k:'剩余项', v:'上样打卡、巡店检查'}
+        {k:'剩余项', v:'上样打卡、巡店检查（2/4）'},
+        {k:'审批状态', v:'无需审批（免审批）'}
       ],
-      time:'近 7 日截止',
-      urgent:true,
+      time:'截止 11-29 18:00',
+      urgent:false,
       btn:'去执行',
       act:"hmOpenTaskDirect('执行中')"
     }
@@ -9800,13 +9995,13 @@ function hmRenderTodos(){
     var ttl=(c.querySelector('.tdo-t')||{}).textContent||'审批事项';
     var vals=c.querySelectorAll('.tdo-v');
     var cust=(vals[0]||{}).textContent||'申请客户';
-    var submitTime=(vals[2]||{}).textContent||'待审核';
+    var submitTime=(vals[2]||{}).textContent||'审核中';
     var meta=apprMeta[id]||{summary:'请核对单据 '+id+' 申请明细后完成审批',desc:'请核对单据 '+id+' 申请明细后完成审批'};
     return {
       kind:'appr',
       title:ttl,
-      st:'待审批',
-      stCls:'blue',
+      st:'审核中',
+      stCls:'',
       rows:[
         {k:'申请客户', v:cust},
         {k:'申请说明', v:meta.summary}
@@ -9881,9 +10076,9 @@ function msgGetItems(){
     },
     {
       id:'m2', cat:'任务提醒', ic:'i-alert', tone:'tk', time:'今天 09:42',
-      title:'任务退回修改提醒',
-      desc:isBath?'「湘江新区 · 新品培训」已被区域经理退回：签到表缺少门店负责人签字，请补充后重新提交。':'「东鹏瓷砖 · 红星美凯龙店新品上样」已被退回：上样产品细节照不够清晰，请重拍后重新提交。',
-      cta:'去完善', ctaCls:'', act:"hmOpenTaskDirect('待完善')"
+      title:'任务驳回待更正提醒',
+      desc:isBath?'「湘江新区 · 新品培训」审核已驳回：签到表缺少门店负责人签字，请更正后重新提交。':'「东鹏瓷砖 · 红星美凯龙店新品上样」审核已驳回：上样产品细节照不够清晰，请重拍后重新提交。',
+      cta:'去更正', ctaCls:'', act:"hmOpenTaskDirect('待更正')"
     },
     {
       id:'m3', cat:'业绩数据', ic:'i-chart', tone:'dv', time:'今天 08:30',
@@ -10166,7 +10361,7 @@ function wcEnterPengxiao(silent){
 <script>
 /* ── Online build freshness check (auto-injected for _mobile-site) ── */
 (function () {
-  var BUILD_VER = '20261215111921';
+  var BUILD_VER = '20261215182537';
   try {
     if (location.protocol === 'file:' || window.self !== window.top) return;
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
